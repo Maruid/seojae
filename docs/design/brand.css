@@ -1,0 +1,3 @@
+/* 브랜드 색 — seojae (규칙 8장). 앱에서는 brand.css 로 이름을 바꿔 넣는다 */
+:root { --brand: #9A4422; --brand-text: #9A4422; --brand-soft: #F6ECE7; --on-brand: #FFFFFF; }
+[data-theme="dark"] { --brand: #B05434; --brand-text: #EFA27E; --brand-soft: #3A2A21; --on-brand: #FFFFFF; }

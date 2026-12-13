@@ -12,6 +12,7 @@
 - 디버깅은 **분석 먼저**. 원인을 설명하고 합의한 뒤 코딩합니다.
 - DB 변경은 `supabase/migration_00N_*.sql` 새 파일로. `schema.sql`은 최초 설치본으로 두고 고치지 않습니다.
 - 화면 문구는 한국어 해요체.
+- 화면(디자인) 작업 전에는 `docs/design/DESIGN_RULES.md`를 먼저 읽고 따릅니다. 토큰은 `docs/design/tokens.css` · `tailwind-theme.css` · `brand.css`(이 앱의 브랜드 색).
 
 ### 보안 원칙
 
