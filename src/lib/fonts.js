@@ -5,7 +5,6 @@ const GF = 'https://fonts.googleapis.com/css2?display=swap&family=';
 export const FONTS = {
   system:        { label: '기기 기본', kind: 'sans',  stack: "system-ui, -apple-system, 'Noto Sans KR', sans-serif", weights: [300, 400, 600] },
   pretendard:    { label: '프리텐다드', kind: 'sans',  stack: "'Pretendard Variable', Pretendard, system-ui, sans-serif",
-                   css: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
                    weights: [300, 400, 600] },
   notoSans:      { label: '본고딕',   kind: 'sans',  stack: "'Noto Sans KR', sans-serif", css: GF + 'Noto+Sans+KR:wght@300;400;500;600;700', weights: [300, 400, 600] },
   nanumGothic:   { label: '나눔고딕', kind: 'sans',  stack: "'Nanum Gothic', sans-serif", css: GF + 'Nanum+Gothic:wght@400;700', weights: [400, 700] },

@@ -3,7 +3,7 @@
 //   - 맨 위 근처에서는 ↑, 맨 아래 근처에서는 ↓ 를 숨김
 //   - extra: { label, run } 를 주면 가운데에 버튼 하나 더 (회차 목록의 "읽던 회차")
 import { html, mount } from '../lib/dom.js';
-import { icon } from './icons.js';
+import { mi } from './icons.js';
 
 export function attachScrollJump(view, { extra = null, minHeight = 1.6 } = {}) {
   const el = document.createElement('div');
@@ -21,9 +21,9 @@ export function attachScrollJump(view, { extra = null, minHeight = 1.6 } = {}) {
     const top = window.scrollY < 200;
     const bottom = window.scrollY > d.scrollHeight - window.innerHeight - 200;
     mount(el, html`
-      ${!top ? html`<button type="button" data-sj="top" aria-label="맨 위로">${icon('up', 20)}</button>` : ''}
+      ${!top ? html`<button type="button" data-sj="top" aria-label="맨 위로">${mi('up', 20)}</button>` : ''}
       ${ex ? html`<button type="button" data-sj="extra" class="sj-text">${ex.label}</button>` : ''}
-      ${!bottom ? html`<button type="button" data-sj="bottom" aria-label="맨 아래로">${icon('down', 20)}</button>` : ''}`);
+      ${!bottom ? html`<button type="button" data-sj="bottom" aria-label="맨 아래로">${mi('down', 20)}</button>` : ''}`);
   };
   const show = () => {
     // 화면보다 많이 길 때만

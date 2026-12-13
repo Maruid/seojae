@@ -1,0 +1,61 @@
+/* 새 디자인 공통 부품. 값은 tokens.css 변수만 */
+/* base 레이어: text-text 같은 유틸리티 클래스가 덮어쓸 수 있게 */
+@layer base {
+  html[data-ui="new"], html[data-ui="new"] body { background: var(--bg-2); }
+  html[data-ui="new"] body {
+    color: var(--text); font-family: var(--app-font-user, var(--font));
+    font-size: var(--fs-body2); line-height: var(--lh-body2);
+  }
+  html[data-ui="new"] a { color: var(--brand-text); }
+  html[data-ui="new"] :focus-visible { outline-color: var(--brand); }
+}
+
+/* 껍데기 (옛 화면에서도 쓰임) */
+.sh-main { padding-bottom: calc(var(--tabbar-h) + var(--sab)); }
+@media (min-width: 1024px) { .sh-main { padding-bottom: 0; } }
+.sh-brand { font-weight: var(--fw-title); }
+html:not([data-ui="new"]) .sh-brand { font-family: 'Noto Serif KR', serif; }
+
+/* PC 왼쪽 메뉴 · 카드 (규칙 9장) */
+@media (min-width: 1024px) {
+  html[data-ui="new"] .sh-side { background: var(--bg-2); }
+  html[data-ui="new"] .sh-side a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-text); }
+  html[data-ui="new"] .ui-card { border: 1px solid var(--line-3); }
+}
+
+/* 불러오는 중 */
+.ui-skel { display: block; border-radius: var(--r-8); background: var(--fill); animation: ui-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes ui-pulse { to { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .ui-skel { animation: none; } }
+
+/* 홈: 이어 읽기 */
+.hm-sub { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); }
+.hm-sub h3 { margin: 0; font-size: var(--fs-label1); line-height: var(--lh-label1); font-weight: var(--fw-bold); color: var(--text-2); }
+html[data-ui="new"] .hm-sub a { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--touch); padding-left: var(--sp-12);
+  color: var(--text-2); text-decoration: none; font-size: var(--fs-label2); line-height: var(--lh-label2); }
+.hm-shelf { display: flex; gap: var(--sp-12); overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--page-x)); padding: var(--sp-2) var(--page-x) var(--sp-6); scroll-snap-type: x proximity; scroll-padding: 0 var(--page-x); }
+.hm-shelf::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .hm-shelf { margin: 0; padding: var(--sp-2) 0 var(--sp-6); flex-wrap: wrap; overflow: visible; } }
+html[data-ui="new"] a.hm-book { flex: 0 0 96px; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; text-decoration: none; color: var(--text); scroll-snap-align: start; }
+@media (min-width: 1024px) { html[data-ui="new"] a.hm-book { flex-basis: 120px; } }
+.hm-book-c { position: relative; display: block; }
+.hm-book b { font-size: var(--fs-label2); line-height: var(--lh-label2); font-weight: var(--fw-bold); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: var(--sp-2); }
+.hm-book small { font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--text-2); white-space: nowrap; }
+.hm-cols { display: flex; flex-direction: column; border-radius: var(--r-16); background: var(--surface); overflow: hidden; }
+html[data-ui="new"] a.hm-col { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16); text-decoration: none; color: var(--text); }
+.hm-col + .hm-col { border-top: 1px solid var(--line-3); }
+.hm-col-t { font-size: var(--fs-body2); line-height: var(--lh-body2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-col-m { font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--text-2); }
+.hm-col-p { height: var(--sp-2); border-radius: var(--r-full); background: var(--line-2); overflow: hidden; margin-top: var(--sp-4); }
+.hm-col-p i { display: block; height: 100%; background: var(--brand); }
+@media (hover: hover) and (pointer: fine) { .hm-col:hover { background: var(--fill); } }
+
+/* 표지 (소설 화면과 공용): 새 화면에서는 그라데이션·그림자 없이 제목별 색 한 가지 */
+html[data-ui="new"] .nv-cover { border-radius: var(--r-8); background: hsl(var(--h) 38% 30%); box-shadow: none; }
+html[data-ui="new"] .nv-cover::after { box-shadow: inset 0 0 0 1px var(--line-3); }
+html[data-ui="new"] .nv-cover-ph { color: var(--on-brand); }
+html[data-ui="new"] .nv-cover.is-sm .nv-cover-ph b { font-size: var(--fs-caption1); line-height: var(--lh-caption1); font-weight: var(--fw-bold); }
+html[data-ui="new"] .hm-book .nv-badge { top: var(--sp-4); right: var(--sp-4); height: auto; padding: var(--sp-2) var(--sp-6);
+  border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand-text); font-size: var(--fs-caption2); line-height: var(--lh-caption2); font-weight: var(--fw-bold); }
+html[data-ui="new"] .hm-book .nv-card-p { left: var(--sp-6); right: var(--sp-6); bottom: var(--sp-6); height: var(--sp-4); background: color-mix(in srgb, var(--on-brand) 35%, transparent); }
+html[data-ui="new"] .hm-book .nv-card-p i { background: var(--on-brand); }

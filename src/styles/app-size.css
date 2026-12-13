@@ -1,0 +1,25 @@
+/* 앱 글자 크기: 토큰 전체를 한 단계씩 (규칙 8장). 값은 tokens.css 의 단계에서 옮김 */
+:root[data-ui="new"][data-size="small"] {
+  --fs-caption2: 11px; --lh-caption2: 14px;
+  --fs-caption1: 11px; --lh-caption1: 14px;
+  --fs-label2: 12px; --lh-label2: 16px;
+  --fs-label1: 13px; --lh-label1: 18px;
+  --fs-body2: 14px; --lh-body2: 20px;
+  --fs-body1: 15px; --lh-body1: 22px;
+  --fs-headline: 16px; --lh-headline: 24px;
+  --fs-heading: 18px; --lh-heading: 26px;
+  --fs-title3: 20px; --lh-title3: 28px;
+  --fs-title2: 24px; --lh-title2: 32px;
+}
+:root[data-ui="new"][data-size="large"] {
+  --fs-caption2: 12px; --lh-caption2: 16px;
+  --fs-caption1: 13px; --lh-caption1: 18px;
+  --fs-label2: 14px; --lh-label2: 20px;
+  --fs-label1: 15px; --lh-label1: 22px;
+  --fs-body2: 16px; --lh-body2: 24px;
+  --fs-body1: 18px; --lh-body1: 26px;
+  --fs-headline: 20px; --lh-headline: 28px;
+  --fs-heading: 24px; --lh-heading: 32px;
+  --fs-title3: 28px; --lh-title3: 38px;
+  --fs-title2: 28px; --lh-title2: 38px;
+}

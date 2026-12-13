@@ -1,4 +1,8 @@
 import { trusted } from '../lib/dom.js';
+import { MI } from './micons.js';
+
+// Montage 아이콘 (새 디자인). 크기는 16·20·24
+export const mi = (name, size = 24) => trusted((MI[name] || '').replace('<svg', `<svg width="${size}" height="${size}"`));
 
 const svg = (d, size = 22, sw = 2) => trusted(
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
