@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const SCREENS = ['src/views/home.js', 'src/views/novelList.js', 'src/views/novels.js', 'src/components/dlSheet.js', 'src/components/modal.js', 'src/components/layout.js'];
-const STYLES = ['src/styles/ui.css', 'src/styles/novels.css', 'src/styles/chapters.css', 'src/styles/sheet.css'];
+const SCREENS = ['src/views/home.js', 'src/views/novelList.js', 'src/views/novels.js', 'src/views/login.js', 'src/views/pending.js', 'src/components/dlSheet.js', 'src/components/modal.js', 'src/components/layout.js'];
+const STYLES = ['src/styles/ui.css', 'src/styles/novels.css', 'src/styles/chapters.css', 'src/styles/sheet.css', 'src/styles/auth.css'];
 const COLOR = /#[0-9a-fA-F]{3,8}\b(?![\w/?-])|rgba?\(/g;
 const BANNED = [
   COLOR,

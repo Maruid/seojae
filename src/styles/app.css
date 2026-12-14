@@ -9,6 +9,7 @@
 @import "./novels.css";
 @import "./chapters.css";
 @import "./sheet.css";
+@import "./auth.css";
 
 :root {
   /* 화면 가장자리 여백: 앱(Capacitor)은 --safe-area-inset-* 를 넣어 주고, 웹은 env() */

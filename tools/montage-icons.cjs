@@ -12,7 +12,7 @@ const NAMES = {
   search: "search", filter: "filter", viewCard: "thumbnail", viewSmall: "apps", viewList: "list",
   download: "download", more: "more-horizontal", play: "play", close: "close", check: "check", next: "arrow-right",
   up: "arrow-up", down: "arrow-down",
-  back: "chevron-left", chevD: "chevron-down", chevU: "chevron-up", star: "star-fill",
+  back: "chevron-left", chevD: "chevron-down", chevU: "chevron-up", star: "star-fill", google: "logo-google-color",
 };
 
 const pkg = path.resolve(process.argv[2] || "package");
