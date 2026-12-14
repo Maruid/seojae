@@ -10,11 +10,10 @@
   html[data-ui="new"] :focus-visible { outline-color: var(--brand); }
 }
 
-/* 껍데기 (옛 화면에서도 쓰임) */
-.sh-main { padding-bottom: calc(var(--tabbar-h) + var(--sab)); }
+/* 껍데기 */
+.sh-main { padding-bottom: calc(var(--h-tabbar) + var(--sab)); }
 @media (min-width: 1024px) { .sh-main { padding-bottom: 0; } }
 .sh-brand { font-weight: var(--fw-title); }
-html:not([data-ui="new"]) .sh-brand { font-family: 'Noto Serif KR', serif; }
 
 /* PC 왼쪽 메뉴 · 카드 (규칙 9장) */
 @media (min-width: 1024px) {

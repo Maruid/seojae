@@ -1,6 +1,6 @@
 import { supabase, errorMessage, rpc } from './lib/supabase.js';
 import { getSession, loadMe, lateMe, cleanAuthUrl, readAuthError } from './lib/auth.js';
-import { applyPrefs, setUi } from './lib/prefs.js';
+import { applyPrefs } from './lib/prefs.js';
 import { startRouter, navigate } from './router.js';
 import { installLinkPolicy } from './lib/backNav.js';
 import { toast } from './lib/dom.js';
@@ -73,7 +73,6 @@ async function refreshMe() {
 async function route(r) {
   if (app.cleanup) { const c = app.cleanup; app.cleanup = null; try { c(); } catch {} }
   app.route = r;
-  setUi(!app.session || !isApproved() || ['home', 'columns', 'column', 'novels', 'novel', 'chapter', 'me', 'downloads', 'install'].includes(r.name));   // 새 디자인으로 옮긴 화면
 
   // 1) 로그인 안 됨 → 로그인 화면
   if (!app.session) {

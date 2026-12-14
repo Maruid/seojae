@@ -33,7 +33,7 @@ export function renderShell(app, routeName, { immersive = false, narrowable = fa
   }
 
   mount(shell.tabs, html`
-    <div class="grid h-(--tabbar-h)" style="grid-template-columns: repeat(${tabs.length}, minmax(0, 1fr))">
+    <div class="grid h-(--h-tabbar)" style="grid-template-columns: repeat(${tabs.length}, minmax(0, 1fr))">
       ${tabs.map((t) => html`
         <a href="${t.href}" ${t.key === active ? html`aria-current="page"` : ''}
            class="relative flex flex-col items-center justify-center gap-0.5 text-caption2 no-underline ${t.key === active ? 'text-text font-semibold' : 'text-text-2'}">

@@ -74,7 +74,7 @@ html[data-ui="new"] .nl-grid .nv-card-p i { background: var(--on-brand); }
 html[data-ui="new"] .nl-grid.is-pick .nl-card-wrap:has(.nl-pick:checked) .nv-cover { outline: 3px solid var(--brand); outline-offset: 2px; }
 
 /* 여러 편 고르기 아래 줄 */
-.nl-pickbar { position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(var(--tabbar-h) + var(--sab)); display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); background: var(--surface); border-top: 1px solid var(--line-3); }
+.nl-pickbar { position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(var(--h-tabbar) + var(--sab)); display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); background: var(--surface); border-top: 1px solid var(--line-3); }
 .nl-pickbar > span { flex: 1; font-size: var(--fs-label1); }
 .nl-pickbar small { font-size: var(--fs-caption1); color: var(--text-2); }
 @media (min-width: 1024px) { .nl-pickbar { left: auto; right: var(--sp-24); bottom: var(--sp-24); width: 380px; border: 1px solid var(--line-3); border-radius: var(--r-16); } }
@@ -102,7 +102,7 @@ html[data-ui="new"] .nl-mi { display: flex; align-items: center; gap: var(--sp-1
 @media (hover: hover) and (pointer: fine) { .nl-hbtn:hover, .nl-mi:hover, .nl-filterbtn:hover { background: var(--fill); } }
 
 /* 바로 가기 버튼 */
-html[data-ui="new"] .sj { bottom: calc(var(--tabbar-h) + var(--sp-16) + var(--sab)); }
+html[data-ui="new"] .sj { bottom: calc(var(--h-tabbar) + var(--sp-16) + var(--sab)); }
 @media (min-width: 1024px) { html[data-ui="new"] .sj { bottom: var(--sp-24); } }
 html[data-ui="new"] .sj button { border-color: var(--line-3); background: var(--surface); color: var(--text); box-shadow: none; }
 .nl-grid.is-pick .nv-cover-ph { padding-top: var(--sp-40); }

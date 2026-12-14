@@ -6,7 +6,7 @@
 import { html, mount, onAction, toast } from '../lib/dom.js';
 import { rpc, errorMessage } from '../lib/supabase.js';
 import { fmtDate } from '../lib/columns.js';
-import { icon } from '../components/icons.js';
+import { mi } from '../components/icons.js';
 import { createNovelAdmin } from './adminNovels.js';
 
 const FILTERS = [['all', '전체'], ['pending', '대기'], ['approved', '이용 중'], ['blocked', '차단']];
@@ -73,11 +73,11 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
           ${u.is_admin ? html`<span class="ad-badge is-admin">관리자</span>` : statusBadge(u)}
           ${!self && !u.is_admin && u.status !== 'pending' ? html`
             <div class="ad-more">
-              <button type="button" class="ad-dots" data-action="menu" data-id="${u.user_id}" aria-label="더보기" aria-expanded="${String(menuFor === u.user_id)}">⋯</button>
+              <button type="button" class="ad-dots" data-action="menu" data-id="${u.user_id}" aria-label="더보기" aria-expanded="${String(menuFor === u.user_id)}">${mi('more', 20)}</button>
               ${menuFor === u.user_id ? html`
                 <div class="ad-menu" role="menu">
                   ${u.status === 'approved'
-                    ? html`<button type="button" role="menuitem" class="is-danger" data-action="block" data-id="${u.user_id}">차단하기</button>
+                    ? html`<button type="button" role="menuitem" class="is-danger" data-action="block" data-id="${u.user_id}">차단</button>
                            <button type="button" role="menuitem" data-action="pend" data-id="${u.user_id}">대기로 되돌리기</button>`
                     : html`<button type="button" role="menuitem" data-action="unblock" data-id="${u.user_id}">차단 해제</button>`}
                 </div>` : ''}
@@ -89,13 +89,13 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
             ${sectors.map((s) => {
               const on = (u.sectors || []).includes(s.key);
               return html`<button type="button" class="ad-chip ${on ? 'is-on' : ''}" aria-pressed="${String(on)}" data-action="grant" data-id="${u.user_id}" data-sector="${s.key}" ${u.status === 'blocked' ? 'disabled' : ''}>
-                ${on ? icon('check', 14, 2.6) : ''}${s.name}</button>`;
+                ${on ? mi('check', 16) : ''}${s.name}</button>`;
             })}
           </div>
           ${u.status === 'pending' ? html`
             <div class="ad-actions">
-              <button type="button" class="ad-btn is-main" data-action="approve" data-id="${u.user_id}">승인</button>
-              <button type="button" class="ad-btn" data-action="block" data-id="${u.user_id}">차단</button>
+              <button type="button" class="pg-btn is-soft" data-action="approve" data-id="${u.user_id}">승인</button>
+              <button type="button" class="pg-btn" data-action="block" data-id="${u.user_id}">차단</button>
               ${!(u.sectors || []).length ? html`<span class="ad-hint">권한을 먼저 켜 두면 승인과 동시에 볼 수 있어요</span>` : ''}
             </div>` : ''}
           ${u.status === 'blocked' ? html`<p class="ad-note">차단을 풀면 지금 권한 그대로 다시 볼 수 있어요.</p>` : ''}`}
@@ -121,45 +121,39 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
   const draw = () => {
     const c = counts();
     const list = visible();
+    const wide = tab === 'downloads' ? 'is-wide' : '';
     const head = html`
-      <header class="h-16 px-5 lg:px-12 lg:pt-6 flex items-center gap-2">
-        <h1 class="m-0 flex-1 text-[22px] font-bold">관리</h1>
-        <button type="button" data-action="reload" class="h-9 px-3 rounded-[10px] border border-line bg-transparent text-[13px] cursor-pointer hover-mouse:bg-chip">새로고침</button>
-      </header>
-      <div class="px-5 lg:px-12 pb-3 max-w-[880px]">
-        <div role="tablist" aria-label="관리 항목" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-chip">
+      <header class="pg-top ad-w ${wide}"><h1>관리</h1><button type="button" data-action="reload" class="pg-btn">새로고침</button></header>
+      <div class="ad-tabs ad-w ${wide}">
+        <div role="tablist" aria-label="관리 항목" class="pg-tabs is-3">
           ${[['users', `사용자${c.pending ? ` · 대기 ${c.pending}` : ''}`], ['novels', '소설 정보'], ['downloads', '다운로드 한도']].map(([k, l]) => html`
-            <button type="button" role="tab" aria-selected="${String(tab === k)}" data-action="tab" data-v="${k}"
-              class="h-9 rounded-[10px] border-0 text-sm cursor-pointer ${tab === k ? 'bg-surface text-ink font-bold shadow-sm' : 'bg-transparent text-muted'}">${l}</button>`)}
+            <button type="button" role="tab" aria-selected="${String(tab === k)}" data-action="tab" data-v="${k}">${l}</button>`)}
         </div>
       </div>`;
     if (tab === 'novels') {
-      mount(view, html`${head}<div class="px-5 lg:px-12 pb-10 max-w-[880px] flex flex-col gap-4">${nv.render()}</div>`);
+      mount(view, html`${head}<div class="pg ad-w">${nv.render()}</div>`);
       return;
     }
     if (tab === 'downloads') {
-      mount(view, html`${head}<div class="px-5 lg:px-12 pb-10 max-w-[1100px] flex flex-col gap-4">${dla.render()}</div>`);
+      mount(view, html`${head}<div class="pg ad-w is-wide">${dla.render()}</div>`);
       return;
     }
     mount(view, html`${head}
-      <div class="px-5 lg:px-12 pb-10 max-w-[880px] flex flex-col gap-4">
+      <div class="pg ad-w">
         ${usage()}
-        <div class="flex flex-col gap-2.5 sticky top-0 z-10 bg-bg pt-1 pb-2">
-          <label class="relative block">
+        <div class="ad-find">
+          <label class="ad-search">
             <span class="sr-only">이름·이메일 검색</span>
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted">${icon('search', 18)}</span>
-            <input type="search" data-input="q" value="${q}" placeholder="이름·이메일 검색"
-              class="w-full h-11 pl-10 pr-3 rounded-xl border border-line bg-surface text-ink outline-none focus:border-muted">
+            ${mi('search', 20)}
+            <input type="search" data-input="q" value="${q}" placeholder="이름·이메일 검색">
           </label>
-          <div class="relative flex gap-1.5 overflow-x-auto [scrollbar-width:none]" data-keep-scroll="status" role="group" aria-label="상태">
+          <div class="pg-chips ad-filter" data-keep-scroll="status" role="group" aria-label="상태">
             ${FILTERS.map(([k, l]) => html`
-              <button type="button" data-action="filter" data-v="${k}" aria-pressed="${String(filter === k)}"
-                class="shrink-0 h-9 px-3 rounded-full text-[13px] cursor-pointer ${filter === k ? 'bg-ink text-bg border border-ink font-bold' : 'bg-transparent text-ink border border-line hover-mouse:bg-chip'}">
-                ${l} <span class="${filter === k ? 'opacity-70' : 'text-muted'}">${c[k]}</span></button>`)}
+              <button type="button" class="pg-chip" data-action="filter" data-v="${k}" aria-pressed="${String(filter === k)}">${l} ${c[k]}</button>`)}
           </div>
         </div>
-        ${!users ? html`<p class="text-sm text-muted">${error || '불러오는 중…'}</p>` : ''}
-        ${users && !list.length ? html`<p class="text-sm text-muted py-4">${q ? '검색 결과가 없어요.' : '해당하는 사용자가 없어요.'}</p>` : ''}
+        ${!users ? (error ? html`<p class="pg-sub">사용자 목록을 불러오지 못했어요 · [새로고침]을 눌러 주세요</p>` : html`<span class="ui-skel ad-skel" role="status" aria-label="불러오는 중"></span>`) : ''}
+        ${users && !list.length ? html`<p class="pg-sub">${q ? '검색 결과가 없어요.' : '해당하는 사용자가 없어요.'}</p>` : ''}
         <ul class="ad-list">${list.map(card)}</ul>
       </div>`);
   };
@@ -169,7 +163,7 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
       const [u, s] = await Promise.all([rpc('admin_list_users'), rpc('admin_stats')]);
       users = u; stats = s; error = null;
       onPendingChange?.(s.users_pending || 0);
-    } catch (err) { error = errorMessage(err); toast(error); }
+    } catch (err) { error = errorMessage(err); console.error(error); toast('사용자 목록을 불러오지 못했어요 · [새로고침]을 눌러 주세요'); }
     if (view.isConnected) draw();
   };
 
@@ -190,7 +184,8 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
       onPendingChange?.(pend);
     } catch (err) {
       Object.assign(u, before);
-      toast(errorMessage(err));
+      console.error(errorMessage(err));
+      toast('저장하지 못했어요 · 다시 시도해 주세요');
     } finally { busy.delete(id); if (view.isConnected) draw(); }
   }
   const setStatus = (id, status, msg) => change(id, (u) => { u.status = status; },
@@ -208,23 +203,23 @@ export function renderAdmin(view, app, { onPendingChange } = {}) {
     ...nv.handlers,
     filter(b) { filter = b.dataset.v; try { sessionStorage.setItem('ui:adminFilter', filter); } catch {} draw(); },
     menu(b) { menuFor = menuFor === b.dataset.id ? null : b.dataset.id; draw(); },
-    approve(b) { setStatus(b.dataset.id, 'approved', `${find(b.dataset.id).display_name || '사용자'} 님을 승인했어요.`); },
+    approve(b) { setStatus(b.dataset.id, 'approved', `${find(b.dataset.id).display_name || '사용자'} 님을 승인했어요`); },
     async block(b) {
       const u = find(b.dataset.id);
       menuFor = null; draw();
       const yes = await confirmBox({
         title: `${u.display_name || u.email} 님을 차단할까요?`,
         body: '바로 열람할 수 없게 되고, 다음에 앱을 열면 그 기기에 남은 읽기 기록·캐시도 지워져요. 권한 설정은 남아 있어서 차단을 풀면 그대로 돌아와요.',
-        ok: '차단', danger: true,
+        ok: '차단', cancel: '그대로 두기', danger: true,
       });
-      if (yes) setStatus(u.user_id, 'blocked', '차단했어요.');
+      if (yes) setStatus(u.user_id, 'blocked', '차단했어요');
     },
-    unblock(b) { setStatus(b.dataset.id, 'approved', '차단을 풀었어요.'); },
+    unblock(b) { setStatus(b.dataset.id, 'approved', '차단을 풀었어요'); },
     async pend(b) {
       const u = find(b.dataset.id);
       menuFor = null; draw();
-      if (await confirmBox({ title: `${u.display_name || u.email} 님을 대기로 되돌릴까요?`, body: '승인 전 상태가 되어 다시 승인할 때까지 볼 수 없어요.', ok: '대기로' })) {
-        setStatus(u.user_id, 'pending', '대기로 되돌렸어요.');
+      if (await confirmBox({ title: `${u.display_name || u.email} 님을 대기로 되돌릴까요?`, body: '승인 전 상태가 되어 다시 승인할 때까지 볼 수 없어요.', ok: '대기로 되돌리기', cancel: '그대로 두기' })) {
+        setStatus(u.user_id, 'pending', '대기로 되돌렸어요');
       }
     },
     grant(b) {

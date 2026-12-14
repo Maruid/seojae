@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-ui="new">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15171A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0F0F10" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
   <title>서재</title>
@@ -26,9 +26,7 @@
       var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       var root = document.documentElement;
       root.dataset.theme = dark ? 'dark' : 'light';
-      var fresh = !localStorage.getItem('seojae-auth') || /^(#\/(login|columns|novels|me|downloads|install|c\/[^/?]+|n\/[^/?]+(\/[^/?]+)?)?)?(\?|$)/.test(location.hash);
-      if (fresh) root.dataset.ui = 'new';
-      root.style.background = fresh ? (dark ? '#0F0F10' : '#F7F7F8') : (dark ? '#15171A' : '#F5F4F0');
+      root.style.background = dark ? '#0F0F10' : '#F7F7F8';
     } catch (e) {}
     // 안드로이드에 설치한 앱: 하단 시스템 바 위에서 화면 아래 모서리를 둥글게 (app.css .android-chin)
     if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');

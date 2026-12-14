@@ -22,13 +22,6 @@ export function setPrefs(patch) {
   return next;
 }
 
-// 새 디자인을 켠 화면인지 (<html data-ui="new">). 화면을 바꿀 때 main.js 가 부름
-export function setUi(isNew) {
-  if (isNew) document.documentElement.dataset.ui = 'new';
-  else delete document.documentElement.dataset.ui;
-  applyPrefs();
-}
-
 const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
 // 읽기 화면은 제 색을 따로 넣으므로 그때는 건드리지 않음
 darkMq?.addEventListener('change', () => { if (getPrefs().mode === 'auto' && !document.querySelector('.reader')) applyPrefs(); });
@@ -50,6 +43,6 @@ export function applyPrefs(p = getPrefs()) {
   if (p.sameAsBody || p.fontChosen || p.appFont !== 'system') root.style.setProperty('--app-font-user', font.stack);
   else root.style.removeProperty('--app-font-user');
 
-  const bg = root.dataset.ui === 'new' ? getComputedStyle(root).getPropertyValue('--bg-2').trim() : '';
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg || (dark ? '#15171A' : '#F5F4F0')));
+  const bg = getComputedStyle(root).getPropertyValue('--bg-2').trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg || (dark ? '#0F0F10' : '#F7F7F8')));
 }
