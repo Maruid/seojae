@@ -16,7 +16,7 @@ import { createSearch } from '../lib/search.js';
 import { armFullscreen } from '../lib/fullscreen.js';
 import { fmtDate } from '../lib/columns.js';
 import { attachReader } from '../components/readerControls.js';
-import { createChrome } from '../components/readerChrome.js';
+import { createChrome, initialBars } from '../components/readerChrome.js';
 import { openViewSettings, closeViewSettings, viewSettingsOpen } from '../components/viewSettings.js';
 import { mi } from '../components/icons.js';
 import { chapterRows, chapterHref } from './novels.js';
@@ -303,11 +303,14 @@ export function renderChapter(view, nid, key) {
         ctrl.destroy();
       });
       // 바: 목록에서 들어오면 1.5초만 보였다 숨김, 회차끼리 넘어갈 때는 숨긴 채
-      if (quiet || resumeAuto) ctrl.setChrome(false);
+      const bars = resumeAuto ? 'hide' : initialBars(quiet);
+      if (bars === 'hide') ctrl.setChrome(false);
       else {
         ctrl.setChrome(true);
-        const t = setTimeout(() => { if (!chrome.busy) ctrl.setChrome(false); }, 1500);
-        cleanups.push(() => clearTimeout(t));
+        if (bars === 'peek') {
+          const t = setTimeout(() => { if (!chrome.busy) ctrl.setChrome(false); }, 1500);
+          cleanups.push(() => clearTimeout(t));
+        }
       }
 
       const pf = setTimeout(() => prefetchChapter(neighbors.next), 3000);

@@ -14,14 +14,18 @@ import { isApp, rehideBars } from '../lib/native.js';
 const PIN_KEY = 'ui:barPin';
 export function barPinned() {
   try {
-    const v = localStorage.getItem(PIN_KEY);
-    if (v != null) return v === '1';
-  } catch {}
-  return matchMedia('(hover: hover) and (pointer: fine)').matches;
+    return localStorage.getItem(PIN_KEY) === '1';
+  } catch { return false; }
 }
 const savePin = (on) => { try { localStorage.setItem(PIN_KEY, on ? '1' : '0'); } catch {} };
 const coarse = () => matchMedia('(pointer: coarse)').matches;
 const SPEED = [1, 10];
+// 글을 열 때 바 상태. 터치: 1.5초만 보였다 숨김(peek) · 이어 넘기면 숨긴 채. PC: 클릭해서 숨긴 채 넘어갈 때만 숨김
+let leftHidden = false;
+export function initialBars(quiet) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) return quiet && leftHidden ? 'hide' : 'show';
+  return quiet ? 'hide' : 'peek';
+}
 
 /**
  * opts:
@@ -196,6 +200,8 @@ export function createChrome(root, opts) {
     const show = visible || pinned || searching;
     top.toggleAttribute('data-hidden', !show);
     foot.toggleAttribute('data-hidden', !show || searching);
+    // PC: 왼쪽 메뉴·목록도 바와 함께 숨김 (reader.css)
+    document.documentElement.toggleAttribute('data-bars-hidden', !show);
     root.style.setProperty('--foot-h', `${foot.hasAttribute('data-hidden') ? 0 : foot.offsetHeight}px`);
   };
 
@@ -450,6 +456,8 @@ export function createChrome(root, opts) {
       return { top: t, bottom: b };
     },
     destroy() {
+      leftHidden = top.hasAttribute('data-hidden');
+      document.documentElement.removeAttribute('data-bars-hidden');
       offAction();
       clearTimeout(st);
       clearTimeout(lineTimer);
