@@ -32,6 +32,28 @@ export async function signCovers(paths) {
   return true;
 }
 
+// 표지를 못 불러오면 깨진 아이콘 대신 기본 표지를 보이고, 새 주소로 한 번만 다시 받아 본다
+const retried = new Set();
+export async function retryCover(img) {
+  img.hidden = true;
+  const m = load();
+  const src = img.getAttribute('src');
+  const path = Object.keys(m).find((k) => m[k].url === src);
+  if (!path || retried.has(path) || isOffline()) return;
+  retried.add(path);
+  const old = m[path];
+  delete m[path];
+  try { await signCovers([path]); } catch {}
+  if (!m[path]) { m[path] = old; return; }
+  img.addEventListener('load', () => { img.hidden = false; }, { once: true });
+  img.loading = 'eager';   // 숨은 lazy 이미지는 받아 오지 않음
+  img.src = m[path].url;
+}
+// 이미지의 error 는 위로 전달되지 않아 잡는 단계(capture)에서 받는다
+globalThis.document?.addEventListener('error', (e) => {
+  if (e.target?.matches?.('.nv-cover img')) retryCover(e.target);
+}, true);
+
 // 표지가 없을 때: 제목으로 색을 정해 만든 기본 표지
 export function coverHue(title) {
   let h = 0;

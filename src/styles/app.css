@@ -260,6 +260,7 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
   box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 18px rgba(0,0,0,.12); }
 .nv-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); pointer-events: none; }
 .nv-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nv-cover img[hidden] { display: none; }
 .nv-cover-ph { position: absolute; inset: 0; padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
 .nv-cover-ph b { font-family: var(--font); font-size: 16px; line-height: 1.35; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .nv-cover-ph small { font-size: 11px; opacity: .75; }

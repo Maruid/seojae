@@ -60,13 +60,21 @@ async function networkFirst(req, cacheName, key, timeout = 0) {
   }
 }
 
+// 저장소 이미지: 저장본 우선. 성공/실패를 알 수 있게 CORS 로 받아 정상 응답만 저장한다
+// (<img> 요청 그대로 받으면 실패 응답도 '속을 알 수 없는 응답'이 되어 저장돼 버림)
 async function cacheFirst(req, cacheName, key) {
   const cache = await caches.open(cacheName);
-  const hit = cacheName === CONTENT ? await matchStored(key) : await cache.match(key, { ignoreVary: true });
-  if (hit) return hit;
-  const res = await fetch(req);
-  if (res.ok || res.type === 'opaque') { cache.put(key, res.clone()); if (cacheName === CONTENT) trim(cache, CONTENT_MAX); }
-  return res;
+  let hit = await matchStored(key);
+  if (hit && hit.type !== 'opaque') return hit;
+  // 예전에 저장한 opaque 응답은 실패였을 수 있어 새로 받아 보고, 안 되면(오프라인) 그대로 씀
+  try {
+    const res = await fetch(req.url, { mode: 'cors', credentials: 'omit' });
+    if (res.ok) { cache.put(key, res.clone()); trim(cache, CONTENT_MAX); return res; }
+    return hit || res;
+  } catch (err) {
+    if (hit) return hit;
+    throw err;
+  }
 }
 
 async function staleWhileRevalidate(req, cacheName) {
