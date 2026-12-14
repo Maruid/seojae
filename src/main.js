@@ -73,7 +73,7 @@ async function refreshMe() {
 async function route(r) {
   if (app.cleanup) { const c = app.cleanup; app.cleanup = null; try { c(); } catch {} }
   app.route = r;
-  setUi(['home', 'novels'].includes(r.name) && !!app.session && !!isApproved());   // 새 디자인으로 옮긴 화면
+  setUi(['home', 'novels', 'novel'].includes(r.name) && !!app.session && !!isApproved());   // 새 디자인으로 옮긴 화면
 
   // 1) 로그인 안 됨 → 로그인 화면
   if (!app.session) {

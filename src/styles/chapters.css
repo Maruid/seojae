@@ -1,0 +1,52 @@
+/* 회차 목록 (#/n/<id>). 값은 tokens.css 변수만. 읽기 화면의 회차 패널은 .ch-list 밖이라 그대로 */
+.ch-top, .ch-body { width: 100%; max-width: 640px; margin: 0 auto; }
+.ch-top { display: flex; align-items: center; gap: var(--sp-4); min-height: var(--h-topbar); padding: 0 var(--sp-8); }
+@media (min-width: 1024px) { .ch-top { padding-top: var(--sp-32); } }
+html[data-ui="new"] a.ch-back { flex-shrink: 0; width: var(--touch); height: var(--touch); border-radius: var(--r-full); display: flex; align-items: center; justify-content: center; color: var(--text); }
+.ch-top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: var(--fw-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-body { display: flex; flex-direction: column; gap: var(--sp-16); padding: var(--sp-8) var(--page-x) var(--sp-40); }
+.ch-author { font-size: var(--fs-label1); }
+.ch-meta { font-size: var(--fs-label2); line-height: var(--lh-label2); color: var(--text-2); }
+.ch-genres, .ch-tags { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); }
+html[data-ui="new"] a.ch-genre { position: relative; height: 28px; padding: 0 var(--sp-8); border-radius: var(--r-8); background: var(--fill); color: var(--text-2); font-size: var(--fs-caption1); text-decoration: none; display: inline-flex; align-items: center; }
+.ch-genre::after { content: ""; position: absolute; inset: -8px 0; }
+.ch-tags { font-size: var(--fs-caption1); color: var(--text-2); }
+
+.ch-skel { display: flex; flex-direction: column; gap: var(--sp-8); }
+.ch-skel span { height: var(--h-input); }
+.ch-error { margin: 0; display: flex; gap: var(--sp-8); padding: var(--sp-16); border-radius: var(--r-16); background: var(--surface); font-size: var(--fs-label1); line-height: var(--lh-label1); }
+.ch-error span { flex-shrink: 0; color: var(--negative); }
+
+html[data-ui="new"] a.ch-cont { display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-16); background: var(--brand); color: var(--on-brand); text-decoration: none; }
+.ch-cont svg { flex-shrink: 0; }
+.ch-cont span { min-width: 0; display: flex; flex-direction: column; }
+.ch-cont small { font-size: var(--fs-caption1); line-height: var(--lh-caption1); }
+.ch-cont b { font-size: var(--fs-body2); line-height: var(--lh-body2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ch-keep { display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-12) var(--sp-16); border-radius: var(--r-16); background: var(--surface); }
+.ch-keep-row { display: flex; align-items: center; gap: var(--sp-12); }
+.ch-keep-ic { flex-shrink: 0; width: var(--h-btn-m); height: var(--h-btn-m); border-radius: var(--r-12); background: var(--fill); display: flex; align-items: center; justify-content: center; }
+.ch-keep-ic.is-ok { background: var(--positive-soft); color: var(--positive-text); }
+.ch-keep-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ch-keep-t b { font-size: var(--fs-label1); line-height: var(--lh-label1); }
+.ch-keep-t small { font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--text-2); }
+.ch-btn { flex-shrink: 0; height: var(--touch); padding: 0 var(--px-btn-m); border: 0; border-radius: var(--r-12); background: var(--brand-soft); color: var(--brand-text); font: inherit; font-size: var(--fs-label1); font-weight: var(--fw-bold); cursor: pointer; white-space: nowrap; }
+.ch-keep-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-6); }
+html[data-ui="new"] .ch-keep-foot a { margin-left: auto; min-height: var(--touch); display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-label2); text-decoration: none; color: var(--text-2); }
+.ch-badge { padding: var(--sp-2) var(--sp-8); border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand-text); font-size: var(--fs-caption2); font-weight: var(--fw-bold); }
+
+.ch-bar { display: flex; align-items: center; gap: var(--sp-8); border-bottom: 1px solid var(--line-2); padding-bottom: var(--sp-8); }
+.ch-bar h2 { flex: 1; margin: 0; font-size: var(--fs-headline); line-height: var(--lh-headline); font-weight: var(--fw-bold); }
+.ch-bar button { height: var(--touch); padding: 0 var(--sp-12); border: 0; border-radius: var(--r-12); background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-label2); cursor: pointer; }
+.ch-bar button.is-on { background: var(--fill); color: var(--text); }
+
+html[data-ui="new"] .ch-list a.nv-row { min-height: 48px; border-bottom: 1px solid var(--line-3); color: var(--text); font-size: var(--fs-body2); }
+html[data-ui="new"] .ch-list a.nv-row.is-read { color: var(--text-2); }
+html[data-ui="new"] .ch-list a.nv-row.is-current { background: var(--brand-soft); color: var(--brand-text); border-radius: var(--r-12); font-weight: var(--fw-bold); padding-left: var(--sp-12); padding-right: var(--sp-12); }
+html[data-ui="new"] .ch-list .nv-row-n { font-size: var(--fs-label2); color: var(--text-2); }
+html[data-ui="new"] .ch-list .is-current .nv-row-n { color: inherit; }
+html[data-ui="new"] .ch-list .nv-new, html[data-ui="new"] .ch-list .dl-badge { height: auto; padding: var(--sp-2) var(--sp-8); border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand-text); font-size: var(--fs-caption2); }
+html[data-ui="new"] .ch-list .nv-row-p { background: var(--line-2); }
+html[data-ui="new"] .ch-list .nv-row-p i { background: var(--brand); }
+html[data-ui="new"] .ch-list .nv-row-c, html[data-ui="new"] .ch-list .nv-row-dl { color: var(--positive-text); }
+@media (hover: hover) and (pointer: fine) { html[data-ui="new"] .ch-list a.nv-row:not(.is-current):hover { background: var(--fill); } .ch-bar button:hover { background: var(--fill); } }

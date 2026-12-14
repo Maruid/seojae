@@ -7,6 +7,8 @@
 @import "./app-size.css";
 @import "./ui.css";
 @import "./novels.css";
+@import "./chapters.css";
+@import "./sheet.css";
 
 :root {
   /* 화면 가장자리 여백: 앱(Capacitor)은 --safe-area-inset-* 를 넣어 주고, 웹은 env() */
@@ -341,15 +343,6 @@ body:has(.shell[data-immersive]) #toast { bottom: calc(24px + var(--sab)); }
 .ad-hint, .ad-note { font-size: 12px; color: var(--muted); margin: 0; }
 
 /* 확인 창 */
-.cf-root { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 20px; }
-.cf-back { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
-.cf-box { position: relative; width: min(100%, 380px); background: var(--surface); color: var(--ink); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-.cf-box strong { font-size: 17px; }
-.cf-box p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
-.cf-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-.cf-btns button { height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 14px; }
-.cf-btns .is-main { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
-.cf-btns .is-danger { background: #C0392B; color: #fff; border-color: #C0392B; font-weight: 700; }
 
 /* 새 버전 배너 */
 .upd-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + var(--sab)); z-index: 55; display: flex; align-items: center; gap: 12px;
@@ -640,21 +633,8 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
 ===================================================================== */
 
 /* 필터 창: 휴대폰은 아래에서, PC는 가운데 위 */
-.nv-sheet-back { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.35); animation: fade-in .15s; }
-.nv-sheet { position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; max-height: min(78dvh, 640px); display: flex; flex-direction: column;
-  background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25);
-  padding-bottom: var(--sab); animation: sheet-up .2s ease-out; }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
-@media (min-width: 1024px) { .nv-sheet { left: 50%; right: auto; bottom: auto; top: 12dvh; width: 520px; transform: translateX(-50%); border-radius: 18px; animation: none; } }
-.nv-sheet header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; }
-.nv-sheet header strong { font-size: 17px; }
-.nv-sheet header button { border: 0; background: transparent; color: var(--accent-ink); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 4px; }
-.nv-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 12px; }
-.nv-sheet-body h3 { margin: 14px 0 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
-.nv-sheet-body h3 small { font-weight: 400; margin-left: 4px; }
-.nv-sheet footer { padding: 10px 18px 14px; border-top: 1px solid var(--line); }
-.nv-sheet footer .is-main { width: 100%; height: 46px; border: 0; border-radius: 12px; background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 
 /* 작은 카드 */
 /* 리스트 */
@@ -705,7 +685,6 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
 .dl-bar i { display: block; height: 100%; background: var(--muted); }
 .dl-bar i.is-sel { background: var(--accent); }
 .dl-bar i.is-over { background: var(--accent-ink); }
-.cf-box .dl-bar i { background: var(--ok); }
 .dl-badge { flex-shrink: 0; height: 20px; padding: 0 7px; border-radius: 99px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; background: var(--chip); color: var(--muted); white-space: nowrap; }
 .dl-badge.is-ok { background: var(--ok-soft); color: var(--ok-ink); }
 .dl-badge.is-acc { background: var(--accent-soft); color: var(--accent-ink); }
@@ -726,56 +705,12 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
 html.is-offline .rb-off { display: inline-flex; }
 
 /* 받기 창 */
-.dls header > span button { border: 0; background: transparent; color: var(--accent-ink); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 6px; }
-.dls header > span button[aria-expanded="true"] { background: var(--chip); border-radius: 8px; color: var(--ink); }
-.dls { max-height: min(88dvh, 760px); }
-@media (min-width: 1024px) { .dls { top: 6dvh; width: 560px; max-height: 86dvh; } }
-.dls-top { padding: 0 18px 8px; display: flex; flex-direction: column; gap: 9px; border-bottom: 1px solid var(--line); position: relative; }
-.dls-qbs { display: flex; gap: 6px; flex-wrap: wrap; }
-.dls-qb, .dls-pill { height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
-.dls-qb.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
-.dls-pill { height: 28px; padding: 0 10px; font-size: 12px; background: var(--surface); }
-.dls-chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
-.dls-chk input, .dls-row input, .dls-gh input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex-shrink: 0; cursor: pointer; }
-.dls-chk input { width: 18px; height: 18px; }
-.dls-warn { background: var(--accent-soft); color: var(--accent-ink); border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.5; }
-.dls-quota { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.dls-qline { display: flex; justify-content: space-between; gap: 8px; }
-.dls-qline b { color: var(--ink); }
-.dls-qline.is-sub { font-size: 11.5px; }
-.dls-fit { position: absolute; z-index: 3; top: 0; right: 14px; width: min(330px, calc(100% - 28px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 6px; display: flex; flex-direction: column; }
-.dls-fit button { display: flex; flex-direction: column; gap: 2px; text-align: left; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
-.dls-fit button b { font-size: 14px; }
-.dls-fit button small { font-size: 12px; color: var(--muted); line-height: 1.45; }
-.dls-fit p { margin: 4px 12px 6px; font-size: 11.5px; color: var(--muted); }
-.dls-list { padding-top: 2px; }
-.dls-gh { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
-.dls-gt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.dls-gt b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dls-gt small, .dls-rt small { font-size: 12px; color: var(--muted); }
-.dls-ex { width: 34px; height: 34px; border: 0; border-radius: 9px; background: var(--bg); color: var(--ink); cursor: pointer; font-size: 13px; }
-.dls-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 0 8px 30px; }
-.dls-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
-.dls-row.is-in { padding-left: 30px; }
-.dls-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.dls-rt b { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dls footer { display: flex; flex-direction: column; gap: 6px; }
-.dls-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
-.dls footer .is-main:disabled { background: var(--line); color: var(--muted); cursor: default; }
 
 /* 소설 목록: 받음 표시 · 여러 편 고르기 · 카드 메뉴 */
 .nv-row-dl { flex-shrink: 0; color: var(--ok-ink); display: inline-flex; }
 .nv-row.is-off { opacity: .42; }
 
 /* 소설 상세: 오프라인 보관 카드 */
-.dl-keep { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-.dl-keep.is-empty { flex-direction: row; align-items: center; gap: 10px; }
-.dl-keep-ic { width: 34px; height: 34px; border-radius: 10px; background: var(--chip); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.dl-keep-ic.is-ok { background: var(--ok-soft); color: var(--ok-ink); }
-.dl-keep-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.dl-keep-t b { font-size: 14px; }
-.dl-keep-t small { font-size: 12px; color: var(--muted); }
 
 /* 다운로드 관리 */
 .dl-qline { margin: 0; font-size: 12.5px; color: var(--muted); }

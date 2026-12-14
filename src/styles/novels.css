@@ -79,16 +79,7 @@ html[data-ui="new"] .nl-grid.is-pick .nl-card-wrap:has(.nl-pick:checked) .nv-cov
 .nl-pickbar small { font-size: var(--fs-caption1); color: var(--text-2); }
 @media (min-width: 1024px) { .nl-pickbar { left: auto; right: var(--sp-24); bottom: var(--sp-24); width: 380px; border: 1px solid var(--line-3); border-radius: var(--r-16); } }
 
-/* 아래 시트 · PC 가운데 창 */
-html[data-ui="new"] .nv-sheet-back { background: var(--scrim); }
-html[data-ui="new"] .nv-sheet { border-radius: var(--r-24) var(--r-24) 0 0; box-shadow: none; }
-@media (min-width: 1024px) { html[data-ui="new"] .nv-sheet { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%, -50%); width: 480px; max-height: 85dvh; border-radius: var(--r-24); } }
-html[data-ui="new"] .nv-sheet header { padding: var(--sp-16) var(--page-x) var(--sp-8); }
-html[data-ui="new"] .nv-sheet header strong { font-size: var(--fs-headline); }
-html[data-ui="new"] .nv-sheet header button { min-height: var(--touch); color: var(--brand-text); font-size: var(--fs-label1); }
-html[data-ui="new"] .nv-sheet-body { padding: 0 var(--page-x) var(--sp-12); }
-html[data-ui="new"] .nv-sheet-body h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-label1); color: var(--text-2); }
-html[data-ui="new"] .nv-sheet footer { padding: var(--sp-12) var(--page-x) var(--sp-16); border-top: 1px solid var(--line-3); }
+/* 목록의 시트 안 주요 버튼 (시트 모양은 sheet.css) */
 html[data-ui="new"] .dl-main:not(.is-sm) { height: var(--h-input); border-radius: var(--r-12); background: var(--brand); color: var(--on-brand); font-size: var(--fs-body2); }
 html[data-ui="new"] .dl-main:disabled { background: var(--fill); color: var(--text-3); }
 .nl-fchips { display: flex; flex-wrap: wrap; gap: var(--sp-8); }

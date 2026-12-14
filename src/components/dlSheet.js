@@ -7,6 +7,7 @@ import { html, mount, onAction } from '../lib/dom.js';
 import { fmtBytes, fitSelection } from '../lib/offline/plan.js';
 import { roomOf } from '../lib/offline/plan.js';
 import { resetText } from '../lib/offline/quota.js';
+import { mi } from './icons.js';
 
 const NS = [10, 30, 50, 100];
 
@@ -75,13 +76,13 @@ export function openDlSheet(opts) {
           </span>
         </header>
         <div class="dls-top">
-          <div class="dls-qbs">${presetBtns()}<button type="button" class="dls-qb" data-action="cycle" aria-label="N 바꾸기">${n} ▾</button></div>
+          <div class="dls-qbs">${presetBtns()}<button type="button" class="dls-qb" data-action="cycle" aria-label="N 바꾸기">${n}${mi('chevD', 16)}</button></div>
           <label class="dls-chk"><input type="checkbox" data-action="skip" ${skip ? 'checked' : ''}>${opts.skipLabel || '다 읽은 회차 빼기'}</label>
           ${textOnly !== undefined ? html`<label class="dls-chk"><input type="checkbox" data-action="text" ${textOnly ? 'checked' : ''}>이미지 없이 글만 받기</label>` : ''}
           ${fitOpen ? html`
             <div class="dls-fit" role="menu" aria-label="용량 맞추기">
               ${multi ? html`<button type="button" role="menuitem" data-action="fitdo" data-how="whole"><b>전부 들어가는 것만</b><small>남은 한도 안에 다 받을 수 있는 묶음만 남겨요</small></button>` : ''}
-              <button type="button" role="menuitem" data-action="fitdo" data-how="star"><b>${multi ? '★ 먼저 + 이어 읽는 순서대로' : '이어 읽는 순서대로 한도만큼'}</b><small>${multi ? '별표한 소설을 먼저, 남은 한도는 읽던 곳부터 채워요' : '고른 것 중 앞에서부터 한도가 찰 때까지'}</small></button>
+              <button type="button" role="menuitem" data-action="fitdo" data-how="star"><b>${multi ? '별표 먼저 + 이어 읽는 순서대로' : '이어 읽는 순서대로 한도만큼'}</b><small>${multi ? '별표한 소설을 먼저, 남은 한도는 읽던 곳부터 채워요' : '고른 것 중 앞에서부터 한도가 찰 때까지'}</small></button>
               ${multi ? html`<button type="button" role="menuitem" data-action="fitdo" data-how="even"><b>골고루 나누기</b><small>묶음마다 앞에서부터 같은 수씩 채워요</small></button>` : ''}
               <p>기기에 이미 있는 것은 한도를 쓰지 않아 늘 넣어요.</p>
             </div>` : ''}
@@ -102,8 +103,8 @@ export function openDlSheet(opts) {
               ${multi ? html`
                 <div class="dls-gh">
                   <input type="checkbox" data-action="gall" data-g="${g.id}" ${gs.c ? 'checked' : ''} aria-label="${g.title} 모두">
-                  <span class="dls-gt"><b>${g.star ? '★ ' : ''}${g.title}</b><small>${gs.c ? `${gs.c}${unit} · ${fmtBytes(gs.b)}` : '고른 것 없음'}${g.note ? ` · ${g.note}` : ''}</small></span>
-                  <button type="button" class="dls-ex" data-action="toggle" data-g="${g.id}" aria-expanded="${String(isOpen)}" aria-label="${isOpen ? '접기' : '펼치기'}">${isOpen ? '▴' : '▾'}</button>
+                  <span class="dls-gt"><b>${g.star ? html`<span class="dls-star" role="img" aria-label="별표">${mi('star', 16)}</span>` : ''}${g.title}</b><small>${gs.c ? `${gs.c}${unit} · ${fmtBytes(gs.b)}` : '고른 것 없음'}${g.note ? ` · ${g.note}` : ''}</small></span>
+                  <button type="button" class="dls-ex" data-action="toggle" data-g="${g.id}" aria-expanded="${String(isOpen)}" aria-label="${isOpen ? '접기' : '펼치기'}">${mi(isOpen ? 'chevU' : 'chevD', 20)}</button>
                 </div>
                 ${isOpen ? html`<div class="dls-pills">${presetBtns(g.id)}</div>` : ''}` : ''}
               ${isOpen ? g.items.map((it) => html`

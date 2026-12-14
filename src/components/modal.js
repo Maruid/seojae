@@ -54,10 +54,10 @@ export function progressBox({ title, onCancel, onHide = null }) {
   const draw = () => {
     const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
     mount(box, html`
-      <div class="flex items-center gap-2"><strong class="flex-1">${title}</strong><span class="text-[13px] text-muted">${st.done} / ${st.total}</span></div>
+      <div class="flex items-center gap-2"><strong class="flex-1">${title}</strong><span class="cf-count">${st.done} / ${st.total}</span></div>
       <div class="dl-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <p>${st.sub}</p>
-      <div class="cf-btns">${onHide ? html`<button type="button" data-action="hide">숨기기</button>` : ''}<button type="button" data-action="cancel">취소</button></div>`);
+      <div class="cf-btns">${onHide ? html`<button type="button" data-action="hide">숨기기</button>` : ''}<button type="button" data-action="cancel">그만 받기</button></div>`);
   };
   const off = onAction(m.root, { cancel: () => onCancel?.(), hide: () => onHide?.() });
   draw();

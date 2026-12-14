@@ -25,8 +25,8 @@ async function ready() {
   if (!navigator.onLine) { await infoBox({ title: '인터넷에 연결되어 있지 않아요', body: '받기는 연결된 상태에서만 할 수 있어요.' }); return null; }
   let q = null;
   try { q = await loadQuota(); } catch { q = cachedQuota(); }
-  if (quotaMissing()) { await infoBox({ title: '다운로드 준비가 아직 안 됐어요', body: '관리자가 서버 설정(migration_009)을 마치면 받을 수 있어요.' }); return null; }
-  if (!q) { toast('한도를 확인하지 못했어요. 잠시 후 다시 해 주세요.'); return null; }
+  if (quotaMissing()) { await infoBox({ title: '다운로드 준비가 아직 안 됐어요', body: '관리자가 서버 설정을 마치면 받을 수 있어요.' }); return null; }
+  if (!q) { toast('한도를 확인하지 못했어요 · 잠시 후 다시 눌러 주세요'); return null; }
   if (!q.unlimited && roomOf(q) <= 0) {
     await infoBox({ title: '이번 달 다운로드 한도를 다 썼어요',
       body: `${fmtBytes(q.limit)}를 모두 썼어요. ${resetText(q)}에 다시 채워져요. 더 필요하면 관리자에게 말해 주세요. 받아 둔 글은 계속 읽을 수 있어요.` });
@@ -38,7 +38,7 @@ async function ready() {
 // 받기 직전에: 모바일 데이터 확인 · 기기 공간 확인 · 저장 공간 유지 요청
 async function preflight(bytes, what) {
   if (onCellular()) {
-    const ok = await confirmBox({ title: '와이파이가 아니에요', body: `모바일 데이터로 ${what} · 약 ${fmtBytes(bytes)}를 받을까요?`, ok: '받기' });
+    const ok = await confirmBox({ title: '모바일 데이터로 받을까요?', body: `와이파이가 아니에요 · ${what} · 약 ${fmtBytes(bytes)}`, ok: '받기', cancel: '받지 않기' });
     if (!ok) return false;
   }
   try {
@@ -62,7 +62,7 @@ async function withProgress(title, run) {
   box = progressBox({ title, onCancel: () => currentJob()?.cancel(), onHide: bg ? () => { hidden = true; off(); box.close(); } : null });
   let r = null;
   try { r = await run(); }
-  catch (e) { toast(e?.message === 'BUSY' ? '지금 받는 중이에요.' : '받다가 문제가 생겼어요.'); }
+  catch (e) { toast(e?.message === 'BUSY' ? '지금 받는 중이에요.' : '끝까지 받지 못했어요 · 다시 눌러 주세요'); }
   finally { if (!hidden) { off(); box.close(); } }
   await refreshIndex();
   if (!r) return r;
@@ -71,7 +71,7 @@ async function withProgress(title, run) {
   } else if (r.stopped === 'auth') {
     await infoBox({ title: '받을 권한이 없어요', body: '다시 로그인하거나 관리자에게 권한을 확인해 주세요.' });
   } else if (r.cancelled) toast(`${r.done}개까지 받고 멈췄어요.`);
-  else if (r.failed) toast(`${r.done}개 받음 · ${r.failed}개는 실패했어요. 관리 창에서 다시 받을 수 있어요.`);
+  else if (r.failed) toast(`${r.done}개 받음 · ${r.failed}개는 받지 못했어요. 관리 창에서 다시 받을 수 있어요.`);
   else toast(`${r.done}개 받았어요 · ${fmtBytes(r.bytes)}`);
   return r;
 }
@@ -128,7 +128,7 @@ export async function openNovelDownload(novels, { mode = 'unread' } = {}) {
   const viewed = await viewedKeys();
   let groups;
   try { groups = await Promise.all(novels.map((nv) => novelGroup(nv, viewed))); }
-  catch { toast('회차 목록을 불러오지 못했어요.'); return null; }
+  catch { toast('회차 목록을 불러오지 못했어요 · 다시 눌러 주세요'); return null; }
   const res = await openDlSheet({ title: novels.length > 1 ? `회차 받기 · ${novels.length}편` : '회차 받기', groups, presets: NOVEL_PRESETS, mode, n: 50, quota: q, unit: '화' });
   if (!res) return null;
   const plans = groups.map((g) => ({ novel: g.novel, chapters: g.chapters, keys: g.chapters.map((c) => c.key).filter((k) => res.sel.get(g.id)?.has(k)) })).filter((p) => p.keys.length);
@@ -145,7 +145,7 @@ export async function quickNext(novel, n = 50) {
   if (!q) return null;
   await loadReading().catch(() => null);
   const g = await novelGroup(novel, await viewedKeys()).catch(() => null);
-  if (!g) { toast('회차 목록을 불러오지 못했어요.'); return null; }
+  if (!g) { toast('회차 목록을 불러오지 못했어요 · 다시 눌러 주세요'); return null; }
   const keys = g.preset('next', n, true);
   if (!keys.size) { toast('받을 회차가 없어요.'); return null; }
   const bytes = g.items.filter((it) => keys.has(it.key) && !it.zero).reduce((s, it) => s + it.bytes, 0);
@@ -166,7 +166,7 @@ export async function openNovelUpdate(novels, extraKeys = {}) {
   const viewed = await viewedKeys();
   let groups;
   try { groups = await Promise.all(novels.map((nv) => novelGroup(nv, viewed))); }
-  catch { toast('회차 목록을 불러오지 못했어요.'); return null; }
+  catch { toast('회차 목록을 불러오지 못했어요 · 다시 눌러 주세요'); return null; }
   for (const g of groups) {
     const d = novelDiff(g.id, g.chapters);
     const base = new Set([...d.fresh, ...d.changed, ...(extraKeys[g.id] || [])]);
