@@ -8,7 +8,7 @@
 //   - 자동 재생: ▶ 를 누르면 속도 창 → 시작. 재생 중에는 ■ (누르면 끔)
 //               잠깐 멈춤 상태에서는 아래에 [− 속도 +] [이어서] 알약
 import { html, mount, onAction } from '../lib/dom.js';
-import { icon } from './icons.js';
+import { mi } from './icons.js';
 import { isApp, rehideBars } from '../lib/native.js';
 
 const PIN_KEY = 'ui:barPin';
@@ -69,29 +69,29 @@ export function createChrome(root, opts) {
       mount(top, html`
         <div class="rd-search">
           <label class="rd-search-box">
-            ${icon('search', 16)}
+            ${mi('search', 20)}
             <span class="sr-only">글 안에서 찾기</span>
             <input type="search" data-input="q" value="${query}" placeholder="이 글에서 찾기" enterkeyhint="search" autocomplete="off">
           </label>
           <span class="rd-hits" aria-live="polite">${query ? (hits.count ? `${hits.index + 1}/${hits.count}` : '없음') : ''}</span>
-          <button type="button" class="rb-btn" data-action="s-prev" aria-label="이전 결과" ${hits.count ? '' : 'disabled'}>${icon('up', 20)}</button>
-          <button type="button" class="rb-btn" data-action="s-next" aria-label="다음 결과" ${hits.count ? '' : 'disabled'}>${icon('down', 20)}</button>
-          <button type="button" class="rb-btn" data-action="s-close" aria-label="검색 닫기">${icon('close', 20)}</button>
+          <button type="button" class="rb-btn" data-action="s-prev" aria-label="이전 결과" ${hits.count ? '' : 'disabled'}>${mi('chevU', 20)}</button>
+          <button type="button" class="rb-btn" data-action="s-next" aria-label="다음 결과" ${hits.count ? '' : 'disabled'}>${mi('chevD', 20)}</button>
+          <button type="button" class="rb-btn" data-action="s-close" aria-label="검색 닫기">${mi('close', 20)}</button>
         </div>`);
       return;
     }
     const on = autoState !== 'off';
     mount(top, html`
-      <a href="${opts.backHref}" class="rb-btn ${opts.backClass || ''}" aria-label="${opts.backLabel || '뒤로'}">${icon('back', 22)}</a>
+      <a href="${opts.backHref}" class="rb-btn ${opts.backClass || ''}" aria-label="${opts.backLabel || '뒤로'}">${mi('back', 24)}</a>
       <button type="button" class="rb-title" data-action="info" aria-expanded="${String(infoOpen)}" aria-label="이 글 정보 보기">
         ${opts.small ? html`<small>${opts.small}</small>` : ''}<span>${opts.title || ''}</span>
       </button>
       <div class="rb-icons">
-        <span class="rb-off" title="오프라인 · 받아 둔 글만 열 수 있어요">${icon('wifiOff', 13, 2.2)}오프라인</span>
-        ${opts.panelButton ? html`<button type="button" class="rb-btn rb-sm" data-action="panel" aria-label="회차 목록" title="회차 목록">${icon('list', 20)}</button>` : ''}
+        <span class="rb-off" title="오프라인 · 받아 둔 글만 열 수 있어요">${mi('alert', 12)}오프라인</span>
+        ${opts.panelButton ? html`<button type="button" class="rb-btn rb-sm" data-action="panel" aria-label="회차 목록" title="회차 목록">${mi('viewList', 20)}</button>` : ''}
         <button type="button" class="rb-btn rb-sm ${on ? 'is-on' : ''}" data-action="auto" aria-pressed="${String(on)}"
-          aria-label="${on ? '자동 재생 끄기' : '자동 재생'}" title="${on ? '자동 재생 끄기' : '자동 재생'}">${icon(on ? 'stop' : 'play', 20)}</button>
-        <button type="button" class="rb-btn rb-sm" data-action="settings" aria-label="보기 설정" title="보기 설정">${icon('gear', 20, 1.8)}</button>
+          aria-label="${on ? '자동 재생 끄기' : '자동 재생'}" title="${on ? '자동 재생 끄기' : '자동 재생'}">${mi(on ? 'stop' : 'play', 20)}</button>
+        <button type="button" class="rb-btn rb-sm" data-action="settings" aria-label="보기 설정" title="보기 설정">${mi('admin', 20)}</button>
       </div>`);
   };
 
@@ -102,13 +102,13 @@ export function createChrome(root, opts) {
       <span class="rf-line" aria-hidden="true"><i data-line style="width:${pct * 100}%"></i></span>
       ${seekOpen ? seekPanel() : ''}
       <div class="rf-row">
-        ${opts.prev ? html`<a class="rf-nav" href="${opts.prev.href}" title="${opts.prev.label || ''}">‹ ${opts.prevText}</a>` : html`<span class="rf-nav is-off">‹ ${opts.prevText}</span>`}
+        ${opts.prev ? html`<a class="rf-nav" href="${opts.prev.href}" title="${opts.prev.label || ''}">${mi('back', 16)}${opts.prevText}</a>` : html`<span class="rf-nav is-off">${mi('back', 16)}${opts.prevText}</span>`}
         <div class="rf-tools">
-          <button type="button" class="rf-btn ${pinned ? 'is-on' : ''}" data-action="pin" aria-pressed="${String(pinned)}" aria-label="바 고정" title="바 고정">${icon('pin', 19)}</button>
-          <button type="button" class="rf-btn" data-action="search" aria-label="글 안에서 찾기 (/)" title="찾기 ( / )">${icon('search', 19)}</button>
+          <button type="button" class="rf-btn ${pinned ? 'is-on' : ''}" data-action="pin" aria-pressed="${String(pinned)}" aria-label="바 고정" title="바 고정">${mi('pin', 20)}</button>
+          <button type="button" class="rf-btn" data-action="search" aria-label="글 안에서 찾기 (/)" title="찾기 ( / )">${mi('search', 20)}</button>
           <button type="button" class="rf-btn rf-pct ${seekOpen ? 'is-on' : ''}" data-action="seek" aria-expanded="${String(seekOpen)}" aria-label="위치 이동 (지금 ${pv}%)">${pv}%</button>
         </div>
-        ${opts.next ? html`<a class="rf-nav is-next" href="${opts.next.href}" title="${opts.next.label || ''}">${opts.nextText} ›</a>` : html`<span class="rf-nav is-next is-off">${opts.nextText} ›</span>`}
+        ${opts.next ? html`<a class="rf-nav is-next" href="${opts.next.href}" title="${opts.next.label || ''}">${opts.nextText}${mi('chevR', 16)}</a>` : html`<span class="rf-nav is-next is-off">${opts.nextText}${mi('chevR', 16)}</span>`}
       </div>`);
     if (seekOpen && !coarse()) {
       const i = foot.querySelector('[name="skv"]');
@@ -149,7 +149,7 @@ export function createChrome(root, opts) {
         ${coarse() ? html`
           <div class="sk-pad">
             ${keys.map((k) => (k === 'del'
-              ? html`<button type="button" data-action="sk-key" data-k="del" aria-label="지우기">${icon('backspace', 22, 1.8)}</button>`
+              ? html`<button type="button" data-action="sk-key" data-k="del" aria-label="지우기">${mi('erase', 24)}</button>`
               : k === 'close'
                 ? html`<button type="button" data-action="seek" class="sk-close">닫기</button>`
                 : html`<button type="button" data-action="sk-key" data-k="${k}">${k}</button>`))}
@@ -166,26 +166,26 @@ export function createChrome(root, opts) {
       ${autoDialog ? html`<div class="rd-pop-back is-dim" data-action="auto-cancel"></div>
         <section class="rd-pop rd-auto" role="dialog" aria-label="자동 재생">
           <strong>자동 재생</strong>
-          <div class="au-speed">
-            <button type="button" data-action="au-step" data-d="-1" aria-label="느리게">${icon('minus', 20)}</button>
+          <div class="ap-speed">
+            <button type="button" data-action="au-step" data-d="-1" aria-label="느리게">${mi('minus', 20)}</button>
             <input type="range" min="${SPEED[0]}" max="${SPEED[1]}" step="1" value="${sp}" data-input="au-speed" aria-label="속도">
-            <button type="button" data-action="au-step" data-d="1" aria-label="빠르게">${icon('plus', 20)}</button>
+            <button type="button" data-action="au-step" data-d="1" aria-label="빠르게">${mi('plus', 20)}</button>
           </div>
-          <div class="au-val"><span>느리게</span><b data-au-val>속도 ${sp}</b><span>빠르게</span></div>
-          <p class="au-note">${opts.panelButton
-            ? '화면을 누르면 잠깐 멈추고, 다시 가운데를 누르면 이어서 가요. 회차 끝에 닿으면 다음 화로 넘어가요. 완전히 끄려면 위의 ■ 를 누르세요.'
+          <div class="ap-val"><span>느리게</span><b data-au-val>속도 ${sp}</b><span>빠르게</span></div>
+          <p class="ap-note">${opts.panelButton
+            ? '화면을 누르면 잠깐 멈추고, 다시 가운데를 누르면 이어서 가요. 회차 끝에 닿으면 다음 화로 넘어가요. 완전히 끄려면 위의 [정지] 버튼을 눌러 주세요.'
             : '화면을 누르면 잠깐 멈추고, 다시 가운데를 누르면 이어서 가요. 글 끝에 닿으면 멈춰요.'}</p>
-          <div class="au-actions">
-            <button type="button" data-action="auto-cancel">취소</button>
-            <button type="button" class="is-main" data-action="auto-start">${icon('play', 16)}시작</button>
+          <div class="ap-actions">
+            <button type="button" data-action="auto-cancel">닫기</button>
+            <button type="button" class="is-main" data-action="auto-start">${mi('play', 16)}시작</button>
           </div>
         </section>` : ''}
       ${autoState === 'pause' && !autoDialog ? html`
         <div class="rd-pill" role="group" aria-label="자동 재생 멈춤" data-no-tap>
-          <button type="button" data-action="au-pill" data-d="-1" aria-label="느리게">${icon('minus', 18)}</button>
+          <button type="button" data-action="au-pill" data-d="-1" aria-label="느리게">${mi('minus', 20)}</button>
           <span>속도 <b>${sp}</b></span>
-          <button type="button" data-action="au-pill" data-d="1" aria-label="빠르게">${icon('plus', 18)}</button>
-          <button type="button" class="is-main" data-action="au-resume">${icon('play', 15)}이어서</button>
+          <button type="button" data-action="au-pill" data-d="1" aria-label="빠르게">${mi('plus', 20)}</button>
+          <button type="button" class="is-main" data-action="au-resume">${mi('play', 16)}이어서</button>
         </div>` : ''}
       <span class="rd-notch" aria-hidden="true"></span>
       <span class="rd-line" aria-hidden="true"><i data-hline style="width:${pct * 100}%"></i></span>

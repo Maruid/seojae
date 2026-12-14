@@ -16,7 +16,7 @@ import { armFullscreen } from '../lib/fullscreen.js';
 import { attachReader } from '../components/readerControls.js';
 import { createChrome } from '../components/readerChrome.js';
 import { openViewSettings, closeViewSettings, viewSettingsOpen } from '../components/viewSettings.js';
-import { icon } from '../components/icons.js';
+import { mi } from '../components/icons.js';
 import { getPane, revealActive, filteredColumns, listState } from './columns.js';
 import { isColumnSaved, savedColumnsNow, refreshIndex } from '../lib/offline/index.js';
 import { openColumnDownload } from '../components/dlFlow.js';
@@ -61,7 +61,7 @@ export function renderColumn(view, app, id) {
   mount(host, html`
     <div class="reader" data-reader-root>
       <div class="reader-main"><div class="reader-inner" data-inner>
-        <p style="color:var(--r-muted);padding:40px 0">불러오는 중…</p>
+        <div class="rd-skel" role="status" aria-label="불러오는 중">${Array.from({ length: 7 }, () => html`<span aria-hidden="true"></span>`)}</div>
       </div></div>
     </div>`);
   const root = host.querySelector('[data-reader-root]');
@@ -108,8 +108,8 @@ export function renderColumn(view, app, id) {
       </div>
       <div class="ri-bar"><span>이 글<em style="font-style:normal;color:var(--r-muted)">${p}%</em></span><i><b style="width:${p}%"></b></i></div>
       ${(col.tags || []).length ? html`<div class="ri-tags">${col.tags.map((t) => html`<span>#${t}</span>`)}</div>` : ''}
-      <div class="ri-foot"><span>${col.author || ''} · ${statusOf(r) === 'read' ? '읽음' : statusOf(r) === 'reading' ? '읽는 중' : '안 읽음'}</span>
-        ${col.source_url ? html`<a href="${col.source_url}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>` : ''}</div>`;
+      <div class="ri-foot"><span>${col.author || ''} · ${statusOf(r) === 'read' ? '다 읽음' : statusOf(r) === 'reading' ? '읽는 중' : '안 읽음'}</span>
+        ${col.source_url ? html`<a href="${col.source_url}" target="_blank" rel="noopener noreferrer">원문 보기 ${mi('external', 16)}</a>` : ''}</div>`;
   };
   computeNeighbors();
   const chrome = createChrome(root, {
@@ -156,18 +156,18 @@ export function renderColumn(view, app, id) {
       <div class="re-mark">글 끝</div>
       ${neighbors.next ? html`
         <a class="nv-next" href="#/c/${encodeURIComponent(neighbors.next.id)}">
-          <small>다음 글 ›</small><strong>${neighbors.next.title}</strong></a>` : ''}
+          <small>다음 글${mi('chevR', 16)}</small><strong>${neighbors.next.title}</strong></a>` : ''}
       <div class="re-actions">
         <button type="button" class="re-btn ${read ? 'is-on' : ''}" data-action="toggleRead" aria-pressed="${String(read)}">
-          ${icon('check', 18, 2.4)}${read ? '읽음' : '다 읽음으로 표시'}</button>
-        ${col.source_url ? html`<a class="re-btn" href="${col.source_url}" target="_blank" rel="noopener noreferrer">원문 보기 ${icon('external', 16)}</a>` : ''}
-        ${isColumnSaved(id) ? html`<span class="re-btn is-on" aria-label="받아 둠">${icon('download', 17, 2.2)}받아 둠 · ${fmtBytes(savedColumnsNow().get(id)?.bytes)}</span>`
-          : navigator.onLine ? html`<button type="button" class="re-btn" data-action="dlOne">${icon('download', 17, 2.2)}오프라인으로 받기</button>` : ''}
+          ${mi('check', 20)}${read ? '다 읽음' : '다 읽음으로 표시'}</button>
+        ${col.source_url ? html`<a class="re-btn" href="${col.source_url}" target="_blank" rel="noopener noreferrer">원문 보기 ${mi('external', 16)}</a>` : ''}
+        ${isColumnSaved(id) ? html`<span class="re-btn is-on" aria-label="받아 둠">${mi('download', 20)}받아 둠 · ${fmtBytes(savedColumnsNow().get(id)?.bytes)}</span>`
+          : navigator.onLine ? html`<button type="button" class="re-btn" data-action="dlOne">${mi('download', 20)}오프라인으로 받기</button>` : ''}
       </div>
       ${read ? html`<p style="margin:0;font-size:12px;color:var(--r-muted)">다시 누르면 안 읽음으로 바뀌어요.</p>` : ''}
       ${(col.tags || []).length ? html`<div class="re-tags">${col.tags.map((t) => html`<span>#${t}</span>`)}</div>` : ''}
       <nav class="re-nav" aria-label="다른 글">
-        ${neighbors.prev ? html`<a href="#/c/${encodeURIComponent(neighbors.prev.id)}"><small>‹ 이전 글</small><span>${neighbors.prev.title}</span></a>` : ''}
+        ${neighbors.prev ? html`<a href="#/c/${encodeURIComponent(neighbors.prev.id)}"><small>${mi('back', 16)}이전 글</small><span>${neighbors.prev.title}</span></a>` : ''}
       </nav>`);
   }
 
@@ -175,10 +175,10 @@ export function renderColumn(view, app, id) {
     try {
       if (!col) { await loadColumns(); col = columnById(id); }
       if (!col) {
-        mount(inner, html`<div style="padding:48px 0;display:flex;flex-direction:column;gap:12px">
-          <strong style="font-size:18px">글을 찾을 수 없어요</strong>
-          <span style="color:var(--r-muted)">삭제됐거나 주소가 바뀌었을 수 있어요.</span>
-          <a href="#/columns" class="re-btn" style="align-self:flex-start">목록으로</a></div>`);
+        mount(inner, html`<div class="rd-msg" role="alert">
+          <strong>글을 찾을 수 없어요</strong>
+          <span>삭제됐거나 주소가 바뀌었을 수 있어요.</span>
+          <a href="#/columns" class="re-btn">목록으로</a></div>`);
         return;
       }
       computeNeighbors();
@@ -203,8 +203,8 @@ export function renderColumn(view, app, id) {
           <div class="rh-cat">${col.category || ''}</div>
           <h1>${col.title}</h1>
           <div class="rh-meta"><span>${fmtDate(col.published_at)}</span>${col.author ? html`<span>· ${col.author}</span>` : ''}
-            ${isColumnSaved(id) ? html`<span class="rh-dl" aria-label="받아 둠">${icon('download', 13, 2.4)}받아 둠</span>`
-              : navigator.onLine ? html`<button type="button" class="rh-dl is-btn" data-action="dlOne">${icon('download', 13, 2.4)}받기</button>` : ''}</div>
+            ${isColumnSaved(id) ? html`<span class="rh-dl" aria-label="받아 둠">${mi('download', 14)}받아 둠</span>`
+              : navigator.onLine ? html`<button type="button" class="rh-dl is-btn" data-action="dlOne">${mi('download', 14)}받기</button>` : ''}</div>
         </header>`);
       inner.append(el, endEl);
       drawEnd();
@@ -232,7 +232,7 @@ export function renderColumn(view, app, id) {
           if (statusOf(getReading('column', id)) !== 'read') {
             saveReading('column', id, { finished_at: true, progress: 1 });
             drawEnd();
-            toast('끝까지 읽어서 읽음으로 표시했어요.');
+            toast('끝까지 읽어서 다 읽음으로 표시했어요');
           }
         },
         onChrome: (v) => chrome.setVisible(v),
@@ -270,7 +270,7 @@ export function renderColumn(view, app, id) {
         requestAnimationFrame(again);
         el.addEventListener('load', again, true);
         setTimeout(() => { pinnedPos = false; el.removeEventListener('load', again, true); }, 4000);
-        toast('읽던 곳부터 이어서 보여드려요.');
+        toast('읽던 곳부터 이어서 보여드려요');
       } else {
         ctrl.refresh();
       }
@@ -284,15 +284,16 @@ export function renderColumn(view, app, id) {
           const t = getReading('column', id);
           if (!t || ts(t.updated_at) <= before || !isOtherDevice(t) || t.finished_at) return;
           if (Math.abs((t.progress || 0) - ctrl.progress()) < 0.05) return;
-          offerOtherDevice({ text: `다른 기기에서 이 글을 ${Math.round((t.progress || 0) * 100)}%까지 읽었어요.`, goLabel: '그 위치로', go: () => ctrl.restore(t.anchor, t.progress) });
+          offerOtherDevice({ text: `다른 기기에서 이 글을 ${Math.round((t.progress || 0) * 100)}%까지 읽었어요`, goLabel: '그 위치로', go: () => ctrl.restore(t.anchor, t.progress) });
         }).catch(() => {});
       }
     } catch (err) {
       if (!alive) return;
-      mount(inner, html`<div style="padding:48px 0;display:flex;flex-direction:column;gap:12px">
-        <strong style="font-size:18px">글을 불러오지 못했어요</strong>
-        <span style="color:var(--r-muted)">${errorMessage(err)}</span>
-        <button type="button" class="re-btn" style="align-self:flex-start" onclick="location.reload()">다시 시도</button></div>`);
+      console.error(errorMessage(err));
+      mount(inner, html`<div class="rd-msg" role="alert">
+          <strong>글을 불러오지 못했어요</strong>
+          <span>인터넷 연결을 확인해 주세요</span>
+          <button type="button" class="re-btn" onclick="location.reload()">다시 시도</button></div>`);
     }
   })();
 

@@ -18,7 +18,7 @@ import { fmtDate } from '../lib/columns.js';
 import { attachReader } from '../components/readerControls.js';
 import { createChrome } from '../components/readerChrome.js';
 import { openViewSettings, closeViewSettings, viewSettingsOpen } from '../components/viewSettings.js';
-import { icon } from '../components/icons.js';
+import { mi } from '../components/icons.js';
 import { chapterRows, chapterHref } from './novels.js';
 import { readMinutes, kChars } from './column.js';
 
@@ -48,7 +48,7 @@ export function renderChapter(view, nid, key) {
       <aside class="nv-panel" data-panel-el aria-label="회차 목록"></aside>
       <section class="reader" data-reader-root>
         <div class="reader-main"><div class="reader-inner" data-inner>
-          <p style="color:var(--r-muted);padding:40px 0">불러오는 중…</p>
+          <div class="rd-skel" role="status" aria-label="불러오는 중">${Array.from({ length: 7 }, () => html`<span aria-hidden="true"></span>`)}</div>
         </div></div>
       </section>
     </div>`);
@@ -74,12 +74,12 @@ export function renderChapter(view, nid, key) {
 
   // ---------- 회차 패널 ----------
   const drawPanel = () => {
-    if (!chapters) { mount(panel, html`<p class="nv-panel-msg">불러오는 중…</p>`); return; }
+    if (!chapters) { mount(panel, html`<div class="rd-skel" role="status" aria-label="불러오는 중">${Array.from({ length: 8 }, () => html`<span aria-hidden="true"></span>`)}</div>`); return; }
     const desc = chapterSortDesc(nid);
     mount(panel, html`
       <div class="nv-panel-head">
         <a href="#/n/${encodeURIComponent(nid)}" class="nv-panel-title">${novel?.title || ''}</a>
-        <button type="button" class="rb-btn" data-action="panel" aria-label="회차 목록 닫기">${icon('close', 20)}</button>
+        <button type="button" class="rb-btn" data-action="panel" aria-label="회차 목록 닫기">${mi('close', 20)}</button>
       </div>
       <div class="nv-sort" role="group" aria-label="정렬">
         <button type="button" data-action="sort" data-v="asc" aria-pressed="${String(!desc)}">1화부터</button>
@@ -129,7 +129,7 @@ export function renderChapter(view, nid, key) {
       <div class="ri-bar"><span>이 회차<em style="font-style:normal;color:var(--r-muted)">${p}%</em></span><i><b style="width:${p}%"></b></i></div>
       <div class="ri-bar"><span>작품 전체<em style="font-style:normal;color:var(--r-muted)">${readN.toLocaleString()}화 읽음 · ${total ? Math.round((readN / total) * 1000) / 10 : 0}%</em></span><i><b style="width:${total ? (readN / total) * 100 : 0}%"></b></i></div>
       ${(novel?.tags || []).length ? html`<div class="ri-tags">${novel.tags.map((t) => html`<span>#${t}</span>`)}</div>` : ''}
-      <div class="ri-foot"><span>${ch.added_at ? `${fmtDate(ch.added_at)} 추가` : ''}</span><span>${statusOf(r) === 'read' ? '읽음' : statusOf(r) === 'reading' ? '읽는 중' : '처음 읽음'}</span></div>`;
+      <div class="ri-foot"><span>${ch.added_at ? `${fmtDate(ch.added_at)} 추가` : ''}</span><span>${statusOf(r) === 'read' ? '다 읽음' : statusOf(r) === 'reading' ? '읽는 중' : '안 읽음'}</span></div>`;
   };
   const chrome = createChrome(root, {
     backHref: `#/n/${encodeURIComponent(nid)}`, backLabel: '회차 목록 화면으로',
@@ -176,12 +176,12 @@ export function renderChapter(view, nid, key) {
       <div class="re-mark">${chapterNoLabel(ch) || chapterLabel(ch)} 끝</div>
       ${nx ? html`
         <a class="nv-next" href="${chapterHref(nid, nx.key)}">
-          <small>${countdown ? html`<span class="nv-count">${countdown}초 뒤 다음 화 · 화면을 누르면 멈춰요</span>` : '다음 화 ›'}</small>
+          <small>${countdown ? html`<span class="nv-count">${countdown}초 뒤 다음 화 · 화면을 누르면 멈춰요</span>` : html`다음 화${mi('chevR', 16)}`}</small>
           <strong>${chapterNoLabel(nx) && nxRest ? html`<span class="nv-next-no">${chapterNoLabel(nx)}</span>${nxRest}` : chapterTitleLine(nx)}</strong></a>` : html`
         <p class="nv-last">마지막 화예요. 새 회차가 올라오면 목록에 "새"로 표시돼요.</p>`}
       <div class="re-actions">
         <button type="button" class="re-btn ${read ? 'is-on' : ''}" data-action="toggleRead" aria-pressed="${String(read)}">
-          ${icon('check', 18, 2.4)}${read ? '읽음' : '다 읽음으로 표시'}</button>
+          ${mi('check', 20)}${read ? '다 읽음' : '다 읽음으로 표시'}</button>
         <a class="re-btn" href="#/n/${encodeURIComponent(nid)}">회차 목록</a>
       </div>`);
   };
@@ -210,9 +210,9 @@ export function renderChapter(view, nid, key) {
       idx = chapters.findIndex((c) => c.key === key);
       ch = chapters[idx];
       if (!novel || !ch) {
-        mount(inner, html`<div style="padding:48px 0;display:flex;flex-direction:column;gap:12px">
-          <strong style="font-size:18px">회차를 찾을 수 없어요</strong>
-          <a href="#/n/${encodeURIComponent(nid)}" class="re-btn" style="align-self:flex-start">회차 목록으로</a></div>`);
+        mount(inner, html`<div class="rd-msg">
+          <strong>회차를 찾을 수 없어요</strong>
+          <a href="#/n/${encodeURIComponent(nid)}" class="re-btn">회차 목록으로</a></div>`);
         return;
       }
       neighbors = { prev: chapters[idx - 1] || null, next: chapters[idx + 1] || null };
@@ -275,7 +275,7 @@ export function renderChapter(view, nid, key) {
         },
         // 자동 재생이 회차 끝에 닿음 → 3초 뒤 다음 화 (자동 재생 유지)
         onAutoEnd: () => {
-          if (!neighbors.next) { ctrl.stopAuto(); toast('마지막 화까지 읽었어요.'); return; }
+          if (!neighbors.next) { ctrl.stopAuto(); toast('마지막 화까지 읽었어요'); return; }
           countdown = 3; drawEnd();
           cdTimer = setInterval(() => {
             countdown -= 1;
@@ -317,7 +317,7 @@ export function renderChapter(view, nid, key) {
       const wasRead = statusOf(r) === 'read';
       if (!wasRead && (r?.anchor || r?.progress)) {
         requestAnimationFrame(() => ctrl.restore(r.anchor, r.progress));
-        toast('읽던 곳부터 이어서 보여드려요.');
+        toast('읽던 곳부터 이어서 보여드려요');
       } else ctrl.refresh();
       if (wasRead) ctrl.setEnded(true);
       chrome.setProgress(ctrl.progress());
@@ -339,11 +339,11 @@ export function renderChapter(view, nid, key) {
           const pct = Math.round((top.r.progress || 0) * 100);
           if (top.k === key) {
             if (Math.abs((top.r.progress || 0) - ctrl.progress()) < 0.05) return;
-            offerOtherDevice({ text: `다른 기기에서 이 회차를 ${pct}%까지 읽었어요.`, goLabel: '그 위치로', go: () => ctrl.restore(top.r.anchor, top.r.progress) });
+            offerOtherDevice({ text: `다른 기기에서 이 회차를 ${pct}%까지 읽었어요`, goLabel: '그 위치로', go: () => ctrl.restore(top.r.anchor, top.r.progress) });
           } else {
             const label = chapterTitleLine(c);
             offerOtherDevice({
-              text: top.r.finished_at ? `다른 기기에서 「${label}」까지 다 읽었어요.` : `다른 기기에서 「${label}」 ${pct}%까지 읽었어요.`,
+              text: top.r.finished_at ? `다른 기기에서 「${label}」까지 다 읽었어요` : `다른 기기에서 「${label}」 ${pct}%까지 읽었어요`,
               goLabel: '그 회차로', go: () => goChapter(c),
             });
           }
@@ -351,10 +351,11 @@ export function renderChapter(view, nid, key) {
       }
     } catch (err) {
       if (!alive) return;
-      mount(inner, html`<div style="padding:48px 0;display:flex;flex-direction:column;gap:12px">
-        <strong style="font-size:18px">회차를 불러오지 못했어요</strong>
-        <span style="color:var(--r-muted)">${errorMessage(err)}</span>
-        <button type="button" class="re-btn" style="align-self:flex-start" onclick="location.reload()">다시 시도</button></div>`);
+      console.error(errorMessage(err));
+      mount(inner, html`<div class="rd-msg" role="alert">
+          <strong>회차를 불러오지 못했어요</strong>
+          <span>인터넷 연결을 확인해 주세요</span>
+          <button type="button" class="re-btn" onclick="location.reload()">다시 시도</button></div>`);
     }
   })();
 

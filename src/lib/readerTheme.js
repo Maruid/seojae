@@ -16,6 +16,8 @@ export function applyReaderTheme(els, scope) {
   const vars = cssVars(v, font.stack, appDark(), resolveWeight(v.font, v.weight) || 400);
   for (const el of els) if (el) for (const [k, val] of Object.entries(vars)) el.style.setProperty(k, val);
   const c = themeColors(v, appDark());
+  // 바·창·패널의 브랜드 색은 앱 모드가 아니라 종이 밝기를 따름 (brand.css)
+  for (const el of els) if (el) el.dataset.theme = c.dark ? 'dark' : 'light';
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', c.bg));
   // 끝에서 당겨 튕길 때 등 본문 밖으로 보이는 배경도 같은 색
   document.documentElement.style.background = c.bg;
