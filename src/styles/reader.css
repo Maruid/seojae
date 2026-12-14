@@ -193,8 +193,9 @@
 /* 창·패널 위의 옅은 면은 창 색 위에 겹쳐 만들어, 어두운 종이에서도 보이게 */
 .rd-pop, .rd-seek, .rd-pill, .nv-panel { --r-chip: color-mix(in srgb, var(--r-fg) 9%, transparent); }
 
-/* PC: 바를 숨기면 왼쪽 메뉴·칼럼 목록·회차 목록도 숨김. 자리는 남겨서 본문이 밀리거나 다시 줄바꿈되지 않게 */
+/* PC: 바를 숨기면 왼쪽 메뉴·칼럼 목록·회차 목록도 접고 본문을 화면 가운데로.
+   display:none 대신 흐름에서만 빼서 목록의 스크롤 위치를 지킨다 */
 @media (min-width: 1024px) {
-  .sh-side, .col-split > .col-list-pane, .nv-split[data-panel="open"] .nv-panel { transition: opacity .22s ease, visibility .22s; }
-  html[data-bars-hidden] :is(.sh-side, .col-split > .col-list-pane, .nv-split[data-panel="open"] .nv-panel) { opacity: 0; visibility: hidden; }
+  html[data-bars-hidden] :is(.sh-side, .col-split > .col-list-pane, .nv-split[data-panel="open"] .nv-panel) { position: absolute; left: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+  html[data-bars-hidden] :is(.col-split, .nv-split[data-panel="open"]) { display: block; }
 }

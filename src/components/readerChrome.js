@@ -196,12 +196,25 @@ export function createChrome(root, opts) {
       <span class="rd-thumb" aria-hidden="true"><i data-thumb></i></span>`);
   };
 
+  // PC 는 메뉴·목록이 접히며 본문 폭이 바뀔 수 있어, 보던 문단이 제자리에 있게 스크롤을 맞춘다
+  const setBarsHidden = (hide) => {
+    const el = document.documentElement;
+    if (el.hasAttribute('data-bars-hidden') === hide) return;
+    const at = window.scrollY > 0
+      ? [...root.querySelectorAll('.reader-body p, .reader-body > *')].find((n) => n.getBoundingClientRect().bottom > 0)
+      : null;
+    const before = at?.getBoundingClientRect().top;
+    el.toggleAttribute('data-bars-hidden', hide);
+    const moved = at ? at.getBoundingClientRect().top - before : 0;
+    if (moved) window.scrollBy(0, moved);
+  };
+
   const apply = () => {
     const show = visible || pinned || searching;
     top.toggleAttribute('data-hidden', !show);
     foot.toggleAttribute('data-hidden', !show || searching);
     // PC: 왼쪽 메뉴·목록도 바와 함께 숨김 (reader.css)
-    document.documentElement.toggleAttribute('data-bars-hidden', !show);
+    setBarsHidden(!show);
     root.style.setProperty('--foot-h', `${foot.hasAttribute('data-hidden') ? 0 : foot.offsetHeight}px`);
   };
 
