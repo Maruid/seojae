@@ -1,0 +1,54 @@
+/* 칼럼 목록 (#/columns · PC 읽기 화면의 왼쪽 목록). 값은 tokens.css 변수만 */
+.col-list-pane { color: var(--text); font-family: var(--app-font-user, var(--font)); }
+.cl-head { position: sticky; top: 0; z-index: 10; display: flex; flex-direction: column; gap: var(--sp-8); padding: 0 var(--page-x) var(--sp-8); background: var(--bg-2); border-bottom: 1px solid var(--line-3); }
+.cl-list { padding-bottom: var(--sp-24); }
+@media (min-width: 600px) and (max-width: 1023px) { .col-list-pane { max-width: 640px; margin: 0 auto; } }
+@media (min-width: 1024px) {
+  .col-split > .col-list-pane { background: var(--surface); border-right: 1px solid var(--line-3); }
+  .cl-head { background: var(--surface); }
+}
+.cl-top { display: flex; align-items: center; gap: var(--sp-4); min-height: var(--h-topbar); padding-top: var(--sp-4); }
+.cl-top h1 { flex: 1; margin: 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--fw-title); }
+.cl-icon { width: var(--touch); height: var(--touch); border: 0; border-radius: var(--r-full); background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.cl-icon[aria-pressed="true"] { background: var(--fill); }
+.cl-search, .cl-cat { position: relative; display: flex; align-items: center; height: var(--h-input); border-radius: var(--r-12); border: 1px solid var(--line-3); background: var(--surface); color: var(--text-2); }
+.cl-search { gap: var(--sp-8); padding: 0 var(--sp-12); }
+.cl-search:focus-within { border-color: var(--brand); }
+.cl-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body1); }
+.cl-cat select { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; padding: 0 var(--sp-40) 0 var(--sp-12); border: 0; border-radius: inherit; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body1); cursor: pointer; }
+.cl-cat option { background: var(--surface); color: var(--text); }
+.cl-cat svg { position: absolute; right: var(--sp-12); pointer-events: none; }
+.cl-cat.is-on { border-color: var(--brand); color: var(--brand-text); }
+.cl-filters { display: flex; align-items: center; gap: var(--sp-6); }
+.cl-chip { position: relative; height: 36px; padding: 0 var(--sp-12); border: 0; border-radius: var(--r-full); background: var(--fill); color: var(--text); font: inherit; font-size: var(--fs-label2); white-space: nowrap; cursor: pointer; }
+.cl-chip::after { content: ""; position: absolute; inset: -4px 0; }
+.cl-chip[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-text); font-weight: var(--fw-bold); }
+.cl-sort { margin-left: auto; height: var(--touch); padding: 0 var(--sp-4); border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-label2); white-space: nowrap; cursor: pointer; }
+
+.cl-month { padding: var(--sp-20) var(--page-x) var(--sp-6); font-size: var(--fs-label2); font-weight: var(--fw-bold); color: var(--text-2); }
+.col-list-pane a.cl-item, html[data-ui="new"] .col-list-pane a.cl-item { position: relative; display: block; padding: var(--sp-12) var(--page-x); border-bottom: 1px solid var(--line-3); color: var(--text); text-decoration: none; }
+.col-list-pane a.cl-item[aria-current="true"] { background: var(--brand-soft); }
+.cl-dot { position: absolute; left: var(--sp-8); top: var(--sp-20); width: 6px; height: 6px; border-radius: var(--r-full); background: var(--brand); }
+.cl-title { display: block; font-size: var(--fs-body2); line-height: var(--lh-body2); font-weight: var(--fw-medium); }
+.is-read .cl-title { color: var(--text-2); font-weight: var(--fw-regular); }
+.cl-meta { display: flex; align-items: center; gap: var(--sp-8); margin-top: var(--sp-4); font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--text-2); }
+.cl-ok { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--positive-text); }
+.cl-end, .cl-prog { margin-left: auto; }
+.cl-prog { width: 48px; height: var(--sp-4); border-radius: var(--r-full); background: var(--line-2); overflow: hidden; }
+.cl-prog i { display: block; height: 100%; background: var(--brand); }
+@media (hover: hover) and (pointer: fine) { .col-list-pane a.cl-item:not([aria-current]):hover, .cl-icon:hover, .cl-sort:hover { background: var(--fill); } }
+
+.cl-skel { display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-16) var(--page-x); }
+.cl-skel span { height: 56px; }
+.cl-error { margin: var(--sp-16) var(--page-x); display: flex; gap: var(--sp-8); padding: var(--sp-16); border: 1px solid var(--line-3); border-radius: var(--r-16); background: var(--surface); font-size: var(--fs-label1); line-height: var(--lh-label1); }
+.cl-error span { flex-shrink: 0; color: var(--negative); }
+.cl-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-12); margin: 0; padding: var(--sp-32) var(--page-x); font-size: var(--fs-label1); color: var(--text-2); }
+.cl-empty p { margin: 0; }
+.cl-btn { height: var(--touch); padding: 0 var(--px-btn-m); border: 0; border-radius: var(--r-12); background: var(--fill); color: var(--text); font: inherit; font-size: var(--fs-label1); cursor: pointer; }
+
+.cl-pick { display: none; }
+@media (min-width: 1024px) {
+  .cl-pick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-12); min-height: 100dvh; padding: var(--sp-40); text-align: center; color: var(--text-2); font-size: var(--fs-label1); }
+  .cl-pick p { margin: 0; }
+  .cl-pick small { font-size: var(--fs-caption1); }
+}

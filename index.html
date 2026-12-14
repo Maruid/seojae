@@ -26,7 +26,7 @@
       var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       var root = document.documentElement;
       root.dataset.theme = dark ? 'dark' : 'light';
-      var fresh = !localStorage.getItem('seojae-auth') || /^(#\/(login|novels|n\/[^/?]+)?)?(\?|$)/.test(location.hash);
+      var fresh = !localStorage.getItem('seojae-auth') || /^(#\/(login|columns|novels|n\/[^/?]+)?)?(\?|$)/.test(location.hash);
       if (fresh) root.dataset.ui = 'new';
       root.style.background = fresh ? (dark ? '#0F0F10' : '#F7F7F8') : (dark ? '#15171A' : '#F5F4F0');
     } catch (e) {}

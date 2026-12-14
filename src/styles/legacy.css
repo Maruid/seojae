@@ -1,6 +1,6 @@
 /*
  * 임시 호환 파일: 아직 새 디자인으로 옮기지 않은 화면용. 마지막 화면까지 옮기면 통째로 지운다.
- *   <html data-ui="new"> 인 화면(지금은 로그인 · 승인 대기 · 홈 · 소설 목록 · 회차 목록)만 새 토큰, 나머지는 예전 색 그대로
+ *   <html data-ui="new"> 인 화면(지금은 로그인 · 승인 대기 · 홈 · 칼럼 목록 · 소설 목록 · 회차 목록)만 새 토큰, 나머지는 예전 색 그대로
  */
 :root:not([data-ui="new"]) {
   --bg: #F5F4F0; --surface: #FFFFFF; --ink: #1B1D21; --muted: #5E636B; --line: #E2E0DA; --line-soft: #ECEAE4;
@@ -63,13 +63,13 @@
 /* 옛 화면의 `shadow` 클래스 (스위치 손잡이). --shadow 는 토큰 이름과 겹쳐 @theme 에 못 넣음 */
 .shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
 
-/* 받기 창 · 확인 창은 새 디자인. 옛 화면에서 열어도 토큰 값 그대로 (tokens.css · brand.css 에서 옮겨 적음) */
-:root:not([data-ui="new"]) :is(.nv-sheet, .cf-root) {
+/* 받기 창 · 확인 창 · 칼럼 목록 패널은 새 디자인. 옛 화면에서 열어도 토큰 값 그대로 (tokens.css · brand.css 에서 옮겨 적음) */
+:root:not([data-ui="new"]) :is(.nv-sheet, .cf-root, .col-list-pane) {
   --bg: #FFFFFF; --surface: #FFFFFF; --text: #171719; --text-2: rgba(46, 47, 51, .88);
   --fill: rgba(112, 115, 124, .08); --line-3: rgba(112, 115, 124, .08);
   --brand-soft: #F6ECE7; --brand-text: #9A4422;
 }
-:root[data-theme="dark"]:not([data-ui="new"]) :is(.nv-sheet, .cf-root) {
+:root[data-theme="dark"]:not([data-ui="new"]) :is(.nv-sheet, .cf-root, .col-list-pane) {
   --bg: #1B1C1E; --surface: #212225; --text: #F7F7F8; --text-2: rgba(194, 196, 200, .88);
   --fill: rgba(112, 115, 124, .22); --line-3: rgba(112, 115, 124, .22);
   --brand-soft: #3A2A21; --brand-text: #EFA27E;
