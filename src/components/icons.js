@@ -51,5 +51,5 @@ export const icon = (name, size, sw) => svg(PATHS[name] || '', size, sw);
 
 // 로고: 책 + 책갈피
 export const logo = (size = 30) => trusted(
-  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H19"/><path d="M13 3v8l2.5-1.8L18 11V3" stroke="var(--logo-mark, #C2622E)"/></svg>`
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H19"/><path d="M13 3v8l2.5-1.8L18 11V3" stroke="var(--logo-mark, #F3C4A8)"/></svg>`
 );
