@@ -5,7 +5,7 @@ import { getPrefs, setPrefs } from '../lib/prefs.js';
 import { FONTS, APP_FONTS, loadFont } from '../lib/fonts.js';
 import { initial } from '../components/layout.js';
 import { canAccess } from '../lib/nav.js';
-import { icon } from '../components/icons.js';
+import { mi } from '../components/icons.js';
 import { cachedQuota, loadQuota, quotaMissing, resetText, onQuota } from '../lib/offline/quota.js';
 import { fmtBytes, usedRatio } from '../lib/offline/plan.js';
 import { refreshIndex, savedNovelsNow, savedColumnsNow, onSaved } from '../lib/offline/index.js';
@@ -19,29 +19,32 @@ function quotaCard() {
   let total = 0; for (const x of nv.values()) total += x.bytes; for (const c of cl.values()) total += c.bytes || 0;
   const r = usedRatio(q);
   const left = q && !q.unlimited ? Math.max(0, (q.limit || 0) - (q.used || 0)) : 0;
+  const pct = Math.round(r * 100);
   return html`
-    <section class="bg-surface border border-line rounded-2xl p-4 flex flex-col gap-2.5" aria-labelledby="dlq">
-      <div class="flex items-center gap-2"><h2 id="dlq" class="m-0 text-[15px] font-bold flex-1">이번 달 다운로드</h2>
-        ${q && !q.unlimited ? html`<span class="text-xs text-muted">${resetText(q)}에 다시 채워짐</span>` : ''}</div>
-      ${quotaMissing() ? html`<p class="m-0 text-sm text-muted">관리자가 서버 설정(migration_009)을 마치면 쓸 수 있어요.</p>`
-        : !q ? html`<p class="m-0 text-sm text-muted">불러오는 중…</p>`
-        : q.unlimited ? html`<p class="m-0 text-sm">관리자 · 한도 없음 <span class="text-muted">· 이번 달 ${fmtBytes(q.used)} 받음</span></p>`
+    <section class="pg-card" aria-labelledby="dlq">
+      <div class="pg-row"><h2 id="dlq">이번 달 다운로드</h2>
+        ${q && !q.unlimited ? html`<small>${resetText(q)}에 다시 채워져요</small>` : ''}</div>
+      ${quotaMissing() ? html`<p class="pg-sub">관리자가 서버 설정을 마치면 쓸 수 있어요.</p>`
+        : !q ? html`<span class="ui-skel me-skel" role="status" aria-label="불러오는 중"></span>`
+        : q.unlimited ? html`<p>관리자 · 한도 없음 <span class="pg-sub">· 이번 달 ${fmtBytes(q.used)} 받음</span></p>`
         : html`
-          <div class="flex items-baseline gap-1.5"><b class="text-[26px]">${fmtBytes(left)}</b><span class="text-[13px] text-muted">남음 · ${fmtBytes(q.limit)} 중 ${fmtBytes(q.used)} 씀</span></div>
-          <div class="dl-bar is-lg" role="progressbar" aria-label="이번 달 사용량" aria-valuenow="${Math.round(r * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100, r * 100)}%" class="${r >= 0.8 ? 'is-over' : ''}"></i></div>
-          ${r >= 0.8 ? html`<p class="dl-warn">이번 달 한도의 ${Math.round(r * 100)}%를 썼어요. 남은 ${fmtBytes(left)} 안에서 받을 수 있어요.</p>` : ''}
-          <small class="text-xs text-muted leading-relaxed">한도: ${MODE_TEXT[q.mode] || '자동'}. 다운로드로 서버에서 받은 양만 세요.</small>`}
-      <a href="#/downloads" class="min-h-[44px] flex items-center gap-2 border-t border-line-soft pt-2 text-ink no-underline">
-        ${icon('download', 18)}<span class="flex-1">다운로드 관리</span>
-        <span class="text-[13px] text-muted">${canAccessAny() ? `소설 ${nv.size} · 칼럼 ${cl.size} · ${fmtBytes(total)}` : ''}</span><span class="text-muted">›</span></a>
-      <small class="text-xs text-muted -mt-1">이 브라우저에 저장됨 · 다른 브라우저(앱)에서는 따로 받아요</small>
+          <div class="me-left"><b>${fmtBytes(left)}</b><span>남음 · ${fmtBytes(q.limit)} 중 ${fmtBytes(q.used)} 씀</span></div>
+          <div class="dl-bar is-lg" role="progressbar" aria-label="이번 달 사용량" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100, r * 100)}%" class="${r >= 0.8 ? 'is-over' : ''}"></i></div>
+          ${r >= 0.8 ? html`<p class="dl-warn">이번 달 한도의 ${pct}%를 썼어요. 남은 ${fmtBytes(left)} 안에서 받을 수 있어요.</p>` : ''}
+          <small>한도: ${MODE_TEXT[q.mode] || '자동'}. 다운로드로 서버에서 받은 양만 세요.</small>`}
+      <a href="#/downloads" class="me-link">
+        ${mi('download', 20)}<span>다운로드 관리</span>
+        <small>${canAccessAny() ? `소설 ${nv.size} · 칼럼 ${cl.size} · ${fmtBytes(total)}` : ''}</small>${mi('chevR', 16)}</a>
+      <small>이 브라우저에 저장돼요 · 다른 브라우저(앱)에서는 따로 받아요</small>
     </section>`;
 }
 const canAccessAny = () => true;
 
-const chip = (on) => `h-[38px] px-3 rounded-[10px] text-sm cursor-pointer ${on
-  ? 'border border-ink bg-ink text-bg font-bold'
-  : 'border border-line bg-transparent text-ink hover-mouse:bg-chip'}`;
+const chips = (label, action, list, current, extra = () => '') => html`
+  <div role="group" aria-label="${label}" class="pg-chips">
+    ${list.map(([k, l]) => html`
+      <button type="button" class="pg-chip" data-action="${action}" data-v="${k}" aria-pressed="${String(current === k)}" style="${extra(k)}">${l}</button>`)}
+  </div>`;
 
 export function renderMe(view, app, { onNameChanged }) {
   let editing = false;
@@ -51,68 +54,50 @@ export function renderMe(view, app, { onNameChanged }) {
     const p = getPrefs();
     const prof = app.me.profile || {};
     mount(view, html`
-      <header class="h-16 px-5 lg:px-12 lg:pt-6 flex items-center">
-        <h1 class="m-0 text-[22px] font-bold">내 정보</h1>
-      </header>
-      <div class="px-5 lg:px-12 pb-10 max-w-[640px] flex flex-col gap-6">
-        <div class="bg-surface border border-line rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-full bg-chip text-muted font-bold flex items-center justify-center shrink-0">${initial(app.me)}</div>
+      <header class="pg-top"><h1>내 정보</h1></header>
+      <div class="pg">
+        <div class="pg-card me-prof">
+          <span class="me-avatar">${initial(app.me)}</span>
           ${editing ? html`
-            <form data-name-form class="flex-1 flex gap-2 min-w-0">
+            <form data-name-form class="me-form">
               <label class="sr-only" for="name-input">표시 이름</label>
-              <input id="name-input" name="name" maxlength="40" required value="${prof.display_name || ''}"
-                class="flex-1 min-w-0 h-10 px-3 rounded-[10px] border border-line bg-bg text-ink">
-              <button type="submit" class="h-10 px-3 rounded-[10px] border-0 bg-ink text-bg text-sm cursor-pointer">저장</button>
+              <input id="name-input" name="name" maxlength="40" required value="${prof.display_name || ''}">
+              <button type="submit" class="pg-btn is-main">저장</button>
             </form>` : html`
-            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
-              <span class="text-base font-bold truncate">${prof.display_name || ''}</span>
-              <span class="text-[13px] text-muted truncate">${prof.email || ''}</span>
+            <div class="me-who">
+              <b>${prof.display_name || ''}</b>
+              <span>${prof.email || ''}</span>
             </div>
-            <button type="button" data-action="edit-name" class="h-9 px-3 rounded-[10px] border border-line bg-transparent text-[13px] cursor-pointer shrink-0">이름 변경</button>`}
+            <button type="button" data-action="edit-name" class="pg-btn">이름 변경</button>`}
         </div>
 
         ${canAccess(app.me, 'novel') || canAccess(app.me, 'column') ? quotaCard() : ''}
 
-        <section class="flex flex-col gap-3.5">
-          <h2 class="m-0 text-sm font-bold text-muted">화면 설정 · 이 기기</h2>
-          <div class="bg-surface border border-line rounded-2xl p-4 flex flex-col gap-4">
-            <div class="flex flex-col gap-2.5">
-              <span class="font-bold">앱 글꼴</span>
-              <div role="group" aria-label="앱 글꼴" class="grid grid-cols-2 gap-1.5">
-                ${APP_FONTS.map((k) => html`
-                  <button type="button" data-action="font" data-v="${k}" aria-pressed="${String(!p.sameAsBody && p.appFont === k)}"
-                    class="${chip(!p.sameAsBody && p.appFont === k)} ${p.sameAsBody ? 'opacity-45' : ''}" style="font-family: ${FONTS[k].stack}">${FONTS[k].label}</button>`)}
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <span class="flex flex-col gap-0.5">본문 글꼴과 같게<span class="text-xs text-muted">켜면 목록·메뉴도 읽기 화면 보기 설정의 글꼴로</span></span>
-              <button type="button" role="switch" aria-checked="${String(p.sameAsBody)}" aria-label="본문 글꼴과 같게" data-action="same"
-                class="relative w-12 h-7 shrink-0 rounded-full border-0 p-0 cursor-pointer ${p.sameAsBody ? 'bg-accent' : 'bg-line'}">
-                <span class="absolute top-[3px] ${p.sameAsBody ? 'left-[23px]' : 'left-[3px]'} w-[22px] h-[22px] rounded-full bg-white shadow"></span>
-              </button>
-            </div>
-            <div class="flex flex-col gap-2.5">
-              <span class="font-bold">앱 글자 크기</span>
-              <div role="group" aria-label="앱 글자 크기" class="grid grid-cols-3 gap-1.5">
-                ${[['small', '작게'], ['normal', '보통'], ['large', '크게']].map(([k, l]) => html`
-                  <button type="button" data-action="size" data-v="${k}" aria-pressed="${String(p.appSize === k)}" class="${chip(p.appSize === k)}">${l}</button>`)}
-              </div>
-            </div>
-            <div class="flex flex-col gap-2.5">
-              <span class="font-bold">화면 모드</span>
-              <div role="group" aria-label="화면 모드" class="grid grid-cols-3 gap-1.5">
-                ${[['light', '밝게'], ['dark', '어둡게'], ['auto', '기기 설정']].map(([k, l]) => html`
-                  <button type="button" data-action="mode" data-v="${k}" aria-pressed="${String(p.mode === k)}" class="${chip(p.mode === k)} whitespace-nowrap">${l}</button>`)}
-              </div>
-            </div>
-            <span class="text-xs leading-relaxed text-muted">읽기 화면의 글꼴·크기·색은 각 읽기 화면의 "가가" 버튼에서 따로 정해요.</span>
+        <h2 class="pg-h">화면 설정 · 이 기기</h2>
+        <div class="pg-card me-set">
+          <div class="me-field">
+            <span>앱 글꼴</span>
+            <div class="${p.sameAsBody ? 'me-off' : ''}">${chips('앱 글꼴', 'font', APP_FONTS.map((k) => [k, FONTS[k].label]), p.sameAsBody ? null : p.appFont, (k) => `font-family: ${FONTS[k].stack}`)}</div>
           </div>
-        </section>
+          <div class="pg-row">
+            <span class="me-col">본문 글꼴과 같게<small>켜면 목록·메뉴도 읽기 화면 보기 설정의 글꼴로</small></span>
+            <button type="button" role="switch" aria-checked="${String(p.sameAsBody)}" aria-label="본문 글꼴과 같게" data-action="same" class="pg-switch"><i></i></button>
+          </div>
+          <div class="me-field">
+            <span>앱 글자 크기</span>
+            ${chips('앱 글자 크기', 'size', [['small', '작게'], ['normal', '보통'], ['large', '크게']], p.appSize)}
+          </div>
+          <div class="me-field">
+            <span>화면 모드</span>
+            ${chips('화면 모드', 'mode', [['light', '밝게'], ['dark', '어둡게'], ['auto', '기기 설정 따르기']], p.mode)}
+          </div>
+          <small>읽기 화면의 글꼴·크기·색은 각 읽기 화면의 [보기 설정] 버튼에서 따로 정해요.</small>
+        </div>
 
-        <section class="bg-surface border border-line rounded-2xl flex flex-col">
-          <a href="#/install" class="min-h-[52px] px-4 flex items-center justify-between text-ink no-underline border-b border-line">앱으로 설치<span class="text-muted">›</span></a>
-          <button type="button" data-action="logout" class="min-h-[52px] px-4 border-0 bg-transparent text-accent-ink text-left cursor-pointer">로그아웃 <span class="text-xs text-muted">· 받아 둔 글도 지워져요</span></button>
-        </section>
+        <div class="pg-card me-menu">
+          <a href="#/install" class="me-item">앱으로 설치${mi('chevR', 16)}</a>
+          <button type="button" data-action="logout" class="me-item is-out"><span>로그아웃 <small>· 받아 둔 글도 지워져요</small></span></button>
+        </div>
       </div>`);
   };
 
@@ -140,8 +125,8 @@ export function renderMe(view, app, { onNameChanged }) {
       editing = false;
       draw();
       onNameChanged?.();
-      toast('이름을 바꿨어요.');
-    } catch (err) { toast(errorMessage(err)); }
+      toast('이름을 바꿨어요');
+    } catch (err) { console.error(errorMessage(err)); toast('이름을 바꾸지 못했어요 · 다시 눌러 주세요'); }
   });
   return () => offs.forEach((f) => f());
 }

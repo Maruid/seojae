@@ -13,7 +13,7 @@ const NAMES = {
   download: "download", more: "more-horizontal", play: "play", close: "close", check: "check", next: "arrow-right",
   up: "arrow-up", down: "arrow-down",
   back: "chevron-left", chevD: "chevron-down", chevU: "chevron-up", star: "star-fill", google: "logo-google-color",
-  stop: "square-fill", pin: "pin", minus: "minus", plus: "plus", erase: "arrow-left", external: "external-link",
+  stop: "square-fill", pin: "pin", minus: "minus", plus: "plus", erase: "arrow-left", external: "external-link", starLine: "star", trash: "trash", share: "share-ios", menu: "more-vertical", lock: "lock",
 };
 
 const pkg = path.resolve(process.argv[2] || "package");

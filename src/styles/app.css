@@ -13,6 +13,7 @@
 @import "./columns.css";
 @import "./reader.css";
 @import "./settings.css";
+@import "./screens.css";
 
 :root {
   /* 화면 가장자리 여백: 앱(Capacitor)은 --safe-area-inset-* 를 넣어 주고, 웹은 env() */
@@ -429,51 +430,10 @@ html.is-offline .rb-off { display: inline-flex; }
 /* 소설 상세: 오프라인 보관 카드 */
 
 /* 다운로드 관리 */
-.dl-qline { margin: 0; font-size: 12.5px; color: var(--muted); }
-.dl-qline b { color: var(--ink); }
-.dl-notice { margin: 0; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.dl-notice span { flex: 1; }
-.dl-notice button { border: 0; background: transparent; color: var(--muted); font-size: 18px; width: 30px; height: 30px; cursor: pointer; }
-.dl-empty { margin: 0; padding: 24px 4px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.dl-foot { margin: 8px 0 0; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
-.dl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.dl-card-top { display: flex; gap: 12px; }
-.dl-cv { width: 46px; flex-shrink: 0; }
-.dl-card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.dl-card-info b { font-size: 15px; }
-.dl-card-info > span { font-size: 12.5px; color: var(--muted); }
-.dl-warn-t { color: var(--accent-ink) !important; line-height: 1.5; }
-.dl-badges { display: flex; gap: 4px; flex-wrap: wrap; }
-.dl-star { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.dl-star.is-on { color: var(--accent); }
-.dl-star.is-on svg { fill: currentColor; }
-.dl-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-.dl-b { height: 34px; padding: 0 11px; border-radius: 9px; border: 0; background: var(--chip); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
-.dl-b.is-main { background: var(--ink); color: var(--bg); font-weight: 700; }
-.dl-b.is-danger { color: var(--accent-ink); }
-.dl-b.is-wide { height: 44px; width: 100%; font-size: 14px; }
-.dl-grp { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px; }
-.dl-gh { display: flex; align-items: center; gap: 8px; padding: 10px 0 8px; border-bottom: 1px solid var(--line-soft); }
-.dl-gh b { flex: 1; font-size: 14.5px; }
-.dl-gh small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
-.dl-it { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
-.dl-it:last-child { border-bottom: 0; }
-.dl-it-t { flex: 1; min-width: 0; text-decoration: none; color: var(--ink); }
-.dl-it-t b { display: block; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dl-it-t small { font-size: 12px; color: var(--muted); }
-.dl-x { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
 /* 칼럼 읽기: 받기 */
 .rh-dl { display: inline-flex; align-items: center; gap: 3px; color: var(--ok-ink); font-size: 12px; }
 .rh-dl.is-btn { border: 1px solid var(--r-line, var(--line)); border-radius: 99px; background: transparent; color: var(--r-fg, var(--ink)); padding: 2px 9px; font: inherit; font-size: 12px; cursor: pointer; }
-
-/* 잠김 */
-.dl-lock { max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.dl-lock h1 { margin: 0; font-size: 18px; }
-.dl-lock p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
-.dl-lock small { font-size: 12px; color: var(--muted); }
-.dl-lock-ic { width: 56px; height: 56px; border-radius: 50%; background: var(--chip); display: flex; align-items: center; justify-content: center; }
-.dl-lock .dl-main { width: 100%; }
 
 /* 관리자 › 다운로드 한도 */
 .dla-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
