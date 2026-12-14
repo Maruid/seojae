@@ -11,7 +11,7 @@ import { fullscreenSupported, fullscreenOn, setFullscreenOn } from '../lib/fulls
 import { wakeSupported, keepAwakeOn, setKeepAwake } from '../lib/wakeLock.js';
 import { THEMES, DEFAULTS, getView, setView, getMeta, setSeparate, saveMyTheme, clamp, themeColors } from '../lib/view.js';
 import { contrast } from '../lib/color.js';
-import { icon } from './icons.js';
+import { mi } from './icons.js';
 import { isApp, volumeKeysOn, setVolumeKeysPref, appImmersiveOn, setAppImmersivePref } from '../lib/native.js';
 
 const BODY_FONTS = ['system', 'nanumGothic', 'notoSans', 'pretendard', 'gowunDodum', 'notoSerif', 'nanumMyeongjo', 'gowunBatang', 'hahmlet'];
@@ -59,9 +59,9 @@ export function openViewSettings({ scope, appDark, onChange }) {
     <div class="vs-row">
       <span>${label}</span>
       <div class="vs-step">
-        <button type="button" data-action="dec" data-k="${key}" aria-label="${label} 줄이기">−</button>
+        <button type="button" data-action="dec" data-k="${key}" aria-label="${label} 줄이기">${mi('minus', 20)}</button>
         <output>${val}${unit}</output>
-        <button type="button" data-action="inc" data-k="${key}" aria-label="${label} 늘리기">+</button>
+        <button type="button" data-action="inc" data-k="${key}" aria-label="${label} 늘리기">${mi('plus', 20)}</button>
       </div>
     </div>`;
   const sw = (on, label, action, extra = '', small = '') => html`
@@ -76,20 +76,20 @@ export function openViewSettings({ scope, appDark, onChange }) {
       <div class="vs-row vs-font-row">
         <span>글꼴</span>
         <button type="button" class="vs-font-btn" data-action="fonts" aria-expanded="${String(fontsOpen)}" style="font-family:${FONTS[v.font].stack}">
-          <span>${FONTS[v.font].label}</span>${icon(fontsOpen ? 'up' : 'down', 16)}</button>
+          <span>${FONTS[v.font].label}</span>${mi(fontsOpen ? 'chevU' : 'chevD', 20)}</button>
       </div>
       ${fontsOpen ? html`
         <div class="vs-fontlist" role="listbox" aria-label="글꼴">
           ${BODY_FONTS.map((k) => html`
             <button type="button" role="option" aria-selected="${String(v.font === k)}" class="vs-font-opt ${v.font === k ? 'is-on' : ''}" data-action="font" data-v="${k}">
-              <span class="vs-fo-name">${v.font === k ? icon('check', 14, 2.4) : ''}${FONTS[k].label}</span>
+              <span class="vs-fo-name">${v.font === k ? mi('check', 16) : ''}${FONTS[k].label}</span>
               <span class="vs-fo-sample" style="font-family:${previewStack(k)}">${SAMPLE}</span>
             </button>`)}
         </div>` : ''}
 
       <div class="vs-themes" role="group" aria-label="테마">
         <button type="button" class="vs-sw ${v.theme == null ? 'is-on' : ''}" data-action="theme" data-v="" title="앱 화면 모드 따름"
-          style="background:linear-gradient(135deg,#FFFFFF 50%,#15171A 50%);color:#888">자동</button>
+          style="background:linear-gradient(135deg,${THEMES.light.bg} 50%,${THEMES.dark.bg} 50%)"><span class="vs-auto">자동</span></button>
         ${Object.entries(THEMES).map(([k, t]) => html`
           <button type="button" class="vs-sw ${v.theme === k ? 'is-on' : ''}" data-action="theme" data-v="${k}" style="background:${t.bg};color:${t.fg}">${t.label}</button>`)}
         <button type="button" class="vs-sw ${v.theme === 'custom' ? 'is-on' : ''}" data-action="custom" aria-expanded="${String(customOpen)}" style="background:${v.custom.bg};color:${v.custom.fg}">내 색</button>
@@ -101,7 +101,7 @@ export function openViewSettings({ scope, appDark, onChange }) {
           <button type="button" class="vs-chip" data-action="save-theme">저장</button>
           ${meta.myThemes.map((t, i) => html`<button type="button" class="vs-mini" data-action="my-theme" data-i="${i}" style="background:${t.bg};color:${t.fg}" aria-label="저장한 색 ${i + 1}">${i + 1}</button>`)}
         </div>
-        ${customLow ? html`<p class="vs-warn">배경과 글자색 차이가 작아서 읽기 어려울 수 있어요.</p>` : ''}` : ''}
+        ${customLow ? html`<p class="vs-warn">${mi('alert', 16)}배경과 글자색 차이가 작아서 읽기 어려울 수 있어요.</p>` : ''}` : ''}
 
       ${step('fontSize', '글자 크기', v.fontSize)}
       <div class="vs-row"><span class="vs-col">글자 두께${wNote ? html`<small>${wNote}</small>` : ''}</span><div class="vs-seg">
@@ -159,7 +159,7 @@ export function openViewSettings({ scope, appDark, onChange }) {
         <button type="button" role="tab" aria-selected="${String(tab === 'basic')}" data-action="tab" data-v="basic">일반 설정</button>
         <button type="button" role="tab" aria-selected="${String(tab === 'adv')}" data-action="tab" data-v="adv">고급 설정</button>
       </div>
-      <button type="button" class="vs-x" data-action="close" aria-label="닫기">${icon('close', 18)}</button>`);
+      <button type="button" class="vs-x" data-action="close" aria-label="닫기">${mi('close', 20)}</button>`);
     root.querySelector('.vs-scope').textContent = `${meta.separate ? (scope === 'column' ? '칼럼' : '소설') : '칼럼·소설 공통'} · 이 기기`;
     mount(root.querySelector('.vs-body'), tab === 'adv' ? advanced(v, meta) : basic(v, meta));
     root.style.setProperty('--vs-bg', c.sheet);
@@ -167,7 +167,7 @@ export function openViewSettings({ scope, appDark, onChange }) {
     root.style.setProperty('--vs-muted', c.muted);
     root.style.setProperty('--vs-line', c.line);
     root.style.setProperty('--vs-chip', c.chip);
-    root.dataset.dark = c.dark ? '1' : '';
+    root.dataset.theme = c.dark ? 'dark' : 'light';   // 브랜드 색은 종이 밝기를 따름
 
     const body = root.querySelector('.vs-body');
     if (body) body.scrollTop = keepScroll;

@@ -12,6 +12,7 @@
 @import "./auth.css";
 @import "./columns.css";
 @import "./reader.css";
+@import "./settings.css";
 
 :root {
   /* 화면 가장자리 여백: 앱(Capacitor)은 --safe-area-inset-* 를 넣어 주고, 웹은 env() */
@@ -124,55 +125,6 @@ body:has(.shell[data-immersive]) #toast { bottom: calc(24px + var(--sab)); }
 .reader-body .se-component { margin: 0; }
 .reader-body .se-caption, .reader-body .se-image-caption { font-size: .85em; color: var(--r-muted); text-align: center; }
 .reader-body .blind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-/* =====================================================================
-   보기 설정 시트 / 팝오버
-===================================================================== */
-.vs-root { position: fixed; inset: 0; z-index: 60; font-family: var(--app-font); font-size: 14px; color: var(--vs-fg); }
-.vs-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.28); }
-.vs-panel {
-  position: absolute; left: 0; right: 0; bottom: 0; max-height: 82dvh; overflow-y: auto; background: var(--vs-bg);
-  border-radius: 20px 20px 0 0; padding: 4px 18px calc(20px + var(--sab)); box-shadow: 0 -10px 40px rgba(0,0,0,.2);
-  animation: vs-up .2s ease-out;
-}
-@keyframes vs-up { from { transform: translateY(30px); opacity: .4; } }
-@media (min-width: 1024px) {
-  .vs-backdrop { background: transparent; }
-  .vs-panel { left: auto; right: 24px; top: 64px; bottom: auto; width: 380px; max-height: calc(100dvh - 88px); border-radius: 18px; padding-bottom: 18px; border: 1px solid var(--vs-line); box-shadow: 0 16px 48px rgba(0,0,0,.18); animation: none; }
-}
-.vs-head { position: sticky; top: 0; background: var(--vs-bg); display: flex; align-items: center; gap: 8px; padding: 14px 0 10px; z-index: 1; }
-.vs-head strong { font-size: 16px; }
-.vs-scope { flex: 1; font-size: 12px; color: var(--vs-muted); }
-.vs-x { width: 40px; height: 40px; border: 0; background: transparent; color: var(--vs-fg); border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.vs-body { display: flex; flex-direction: column; gap: 14px; }
-.vs-fonts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.vs-chip { min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--vs-line); background: transparent; color: var(--vs-fg); cursor: pointer; font-size: 13px; white-space: nowrap; }
-.vs-chip.is-on { background: var(--vs-fg); color: var(--vs-bg); border-color: var(--vs-fg); font-weight: 700; }
-.vs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
-.vs-col { display: flex; flex-direction: column; gap: 2px; }
-.vs-col small { font-size: 12px; color: var(--vs-muted); }
-.vs-step { display: inline-flex; align-items: center; border: 1px solid var(--vs-line); border-radius: 12px; overflow: hidden; }
-.vs-step button { width: 44px; height: 40px; border: 0; background: transparent; color: var(--vs-fg); font-size: 20px; cursor: pointer; }
-.vs-step output { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
-.vs-seg { display: inline-flex; gap: 4px; }
-.vs-themes { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
-.vs-sw { flex: 0 0 auto; width: 58px; height: 46px; border-radius: 12px; border: 1px solid var(--vs-line); cursor: pointer; font-size: 12px; font-weight: 700; }
-.vs-sw.is-on { outline: 2px solid var(--accent); outline-offset: 2px; }
-.vs-fold { display: flex; justify-content: space-between; align-items: center; height: 44px; border: 0; border-top: 1px solid var(--vs-line); background: transparent; color: var(--vs-fg); font-weight: 700; cursor: pointer; padding: 0; }
-.vs-fold span { font-weight: 400; color: var(--vs-muted); font-size: 13px; }
-.vs-adv { display: flex; flex-direction: column; gap: 12px; }
-.vs-custom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.vs-custom > span { flex: 1; }
-.vs-custom label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.vs-custom input[type=color] { width: 36px; height: 32px; border: 1px solid var(--vs-line); border-radius: 8px; padding: 0; background: none; }
-.vs-warn { margin: 0; font-size: 12px; color: #D9773F; }
-.vs-note { margin: 0; font-size: 12px; color: var(--vs-muted); line-height: 1.6; }
-.vs-sec { padding-top: 10px; border-top: 1px solid var(--vs-line); font-weight: 700; }
-.vs-reset { align-self: flex-start; border: 0; background: transparent; color: var(--vs-muted); text-decoration: underline; cursor: pointer; padding: 4px 0; font-size: 13px; }
-.vs-switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; border-radius: 99px; border: 0; padding: 0; cursor: pointer; background: var(--vs-line); }
-.vs-switch[aria-checked="true"] { background: var(--accent); }
-.vs-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s; }
-.vs-switch[aria-checked="true"] i { left: 23px; }
 
 /* 링크 카드 (네이버 se-oglink) */
 .reader-body .se-oglink { margin: 18px 0; }
@@ -313,7 +265,6 @@ body:has(.shell[data-immersive]) #toast { bottom: calc(24px + var(--sab)); }
 ===================================================================== */
 mark.r-hit { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 3px; }
 mark.r-hit.is-cur { background: var(--accent); color: #fff; }
-.vs-chip:disabled { opacity: .35; cursor: default; border-style: dashed; }
 
 /* =====================================================================
    안드로이드 설치 앱: 화면 아래 모서리를 둥글게 깎아
@@ -362,54 +313,6 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
 }
 
 /* 본문 끝 표시 */
-
-/* =====================================================================
-   보기 설정 v3: 화면 가운데보다 조금 위의 작은 창 · 탭 두 개
-===================================================================== */
-.vs-backdrop, .vs-root .vs-backdrop { background: transparent; }
-.vs-panel, .vs-root .vs-panel {
-  position: absolute; left: 50%; right: auto; bottom: auto; top: max(64px, 11dvh); transform: translateX(-50%);
-  width: min(calc(100vw - 24px), 380px); max-height: min(64dvh, 580px); display: flex; flex-direction: column;
-  padding: 0; border-radius: 18px; border: 1px solid var(--vs-line); background: var(--vs-bg); overflow: hidden;
-  box-shadow: 0 18px 50px rgba(0,0,0,.28); animation: vs-pop .16s ease-out; outline: none;
-}
-@keyframes vs-pop { from { opacity: 0; transform: translate(-50%, 6px); } }
-.vs-root .vs-head { position: static; padding: 8px 6px 0 10px; gap: 4px; flex-shrink: 0; }
-.vs-tabs { flex: 1; display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--vs-chip); }
-.vs-tabs button { flex: 1; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--vs-muted); font: inherit; font-size: 13.5px; cursor: pointer; }
-.vs-tabs button[aria-selected="true"] { background: var(--vs-bg); color: var(--vs-fg); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.vs-root .vs-x { width: 36px; height: 36px; }
-.vs-root .vs-scope { margin: 6px 14px 0; flex: none; font-size: 11.5px; }
-.vs-root .vs-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 14px; gap: 6px; }
-.vs-root .vs-row { min-height: 38px; gap: 10px; font-size: 13.5px; }
-.vs-root .vs-col small { font-size: 11px; }
-.vs-root .vs-step { border-radius: 10px; }
-.vs-root .vs-step button { width: 36px; height: 32px; font-size: 18px; }
-.vs-root .vs-step output { min-width: 48px; font-size: 13.5px; }
-.vs-root .vs-chip { min-height: 32px; padding: 0 9px; border-radius: 8px; font-size: 12.5px; }
-.vs-root .vs-themes { gap: 6px; padding: 2px 2px 4px; }
-.vs-root .vs-sw { width: 50px; height: 36px; border-radius: 10px; font-size: 11.5px; }
-.vs-root .vs-switch { width: 42px; height: 24px; }
-.vs-root .vs-switch i { width: 18px; height: 18px; }
-.vs-root .vs-switch[aria-checked="true"] i { left: 21px; }
-.vs-root .vs-note { font-size: 11.5px; }
-.vs-root .vs-reset { margin-top: 4px; font-size: 12.5px; }
-.vs-font-btn { min-width: 0; flex: 0 1 190px; height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  padding: 0 10px 0 12px; border-radius: 10px; border: 1px solid var(--vs-line); background: transparent; color: var(--vs-fg); font-size: 14px; cursor: pointer; }
-.vs-font-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vs-fontlist { display: flex; flex-direction: column; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--vs-line); border-radius: 12px; padding: 4px; }
-.vs-font-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 0 10px; border: 0; border-radius: 8px;
-  background: transparent; color: var(--vs-fg); cursor: pointer; text-align: left; font: inherit; }
-.vs-font-opt.is-on { background: var(--vs-chip); font-weight: 700; }
-.vs-fo-name { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
-.vs-fo-sample { font-size: 17px; white-space: nowrap; font-weight: 400; }
-@media (hover: hover) and (pointer: fine) { .vs-font-opt:hover { background: var(--vs-chip); } }
-.vs-root .vs-custom { gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--vs-chip); }
-.vs-root .vs-custom input[type=color] { width: 32px; height: 28px; }
-.vs-mini { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--vs-line); font-size: 11px; font-weight: 700; cursor: pointer; }
-.vs-root .vs-body > * { flex-shrink: 0; }
-.vs-root .vs-themes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; overflow: visible; padding: 3px; }
-.vs-root .vs-sw { width: auto; min-width: 0; padding: 0; font-size: 11px; }
 
 /* =====================================================================
    소설 목록: 바둑판형 표지 카드 (v2.5)
@@ -479,7 +382,6 @@ html.is-fs .reader-main { padding-left: max(var(--r-pad), env(safe-area-inset-le
 .cv-modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 56px 16px 24px; animation: fade-in .15s; cursor: zoom-out; }
 .cv-modal img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); object-fit: contain; }
 .cv-x { position: absolute; top: calc(10px + var(--sat)); right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
 
 /* 관리 › 소설 정보: 장르 목록에서 고르기 + 자동완성 (v2.7) */
 .nv-gsug { display: flex; flex-wrap: wrap; gap: 6px; }

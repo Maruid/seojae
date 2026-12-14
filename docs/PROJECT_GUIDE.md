@@ -13,7 +13,7 @@
 - DB 변경은 `supabase/migration_00N_*.sql` 새 파일로. `schema.sql`은 최초 설치본으로 두고 고치지 않습니다.
 - 화면 문구는 한국어 해요체.
 - 화면(디자인) 작업 전에는 `docs/design/DESIGN_RULES.md`를 먼저 읽고 따릅니다. 토큰은 `src/styles/tokens.css` · `tailwind-theme.css` · `brand.css`(이 앱의 브랜드 색).
-  - 새 디자인을 옮기는 중: `<html data-ui="new">` 인 화면(지금은 로그인 · 승인 대기 · 홈 · 칼럼 목록 · 소설 목록 · 회차 목록 · 읽기 화면)만 새 토큰. 나머지는 `src/styles/legacy.css` 로 예전 모습을 유지하고, 다 옮기면 지웁니다.
+  - 새 디자인을 옮기는 중: `<html data-ui="new">` 인 화면(지금은 로그인 · 승인 대기 · 홈 · 칼럼 목록 · 소설 목록 · 회차 목록 · 읽기 화면 · 보기 설정)만 새 토큰. 나머지는 `src/styles/legacy.css` 로 예전 모습을 유지하고, 다 옮기면 지웁니다.
   - 아이콘은 `tools/montage-icons.cjs` 로 `src/components/micons.js` 를 만듭니다.
 
 ### 보안 원칙

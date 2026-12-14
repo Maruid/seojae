@@ -1,0 +1,61 @@
+/* 보기 설정 창 (읽기 화면 ⚙). 창의 면과 글자색은 종이 색 변수(--vs-*), 크기·간격·라운드·브랜드 색은 tokens.css · brand.css */
+
+.vs-root { position: fixed; inset: 0; z-index: 60; font-family: var(--app-font); font-size: var(--fs-label1); line-height: var(--lh-label1); color: var(--vs-fg);
+  --vs-soft: color-mix(in srgb, var(--vs-fg) 9%, transparent); }
+.vs-backdrop { position: absolute; inset: 0; }
+.vs-panel { position: absolute; left: 50%; top: max(64px, 11dvh); transform: translateX(-50%); width: min(calc(100vw - var(--sp-24)), 380px); max-height: min(68dvh, 620px);
+  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--vs-line); border-radius: var(--r-20); background: var(--vs-bg);
+  box-shadow: var(--shadow); animation: vs-pop .16s ease-out; outline: none; }
+@keyframes vs-pop { from { opacity: 0; transform: translate(-50%, 6px); } }
+
+.vs-head { flex-shrink: 0; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-8) var(--sp-6) 0 var(--sp-12); }
+.vs-tabs { flex: 1; display: flex; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-12); background: var(--vs-soft); }
+.vs-tabs button { flex: 1; height: 36px; border: 0; border-radius: var(--r-8); background: transparent; color: var(--vs-muted); font: inherit; cursor: pointer; }
+.vs-tabs button[aria-selected="true"] { background: var(--vs-bg); color: var(--vs-fg); font-weight: var(--fw-bold); }
+.vs-x { width: var(--sp-40); height: var(--sp-40); display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-12); background: transparent; color: var(--vs-fg); cursor: pointer; }
+.vs-scope { margin: var(--sp-6) var(--sp-16) 0; font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--vs-muted); }
+
+.vs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-8) var(--sp-16) var(--sp-16); overflow-y: auto; overscroll-behavior: contain; }
+.vs-body > * { flex-shrink: 0; }
+.vs-row { min-height: var(--sp-40); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-10); }
+.vs-col { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vs-col small { font-size: var(--fs-caption1); line-height: var(--lh-caption1); color: var(--vs-muted); word-break: keep-all; }
+
+.vs-step { display: inline-flex; align-items: center; border-radius: var(--r-12); background: var(--vs-soft); }
+.vs-step button { width: var(--sp-40); height: var(--sp-40); display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-12); background: transparent; color: var(--vs-fg); cursor: pointer; }
+.vs-step output { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
+.vs-seg { display: inline-flex; gap: var(--sp-4); }
+.vs-chip { min-height: 36px; padding: 0 var(--sp-12); border: 0; border-radius: var(--r-full); background: var(--vs-soft); color: var(--vs-fg); font: inherit; font-size: var(--fs-label2); white-space: nowrap; cursor: pointer; }
+.vs-chip.is-on { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand-text); font-weight: var(--fw-bold); }
+.vs-chip:disabled { opacity: .35; cursor: default; }
+
+.vs-font-btn { min-width: 0; flex: 0 1 190px; height: var(--sp-40); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6);
+  padding: 0 var(--sp-10) 0 var(--sp-12); border: 0; border-radius: var(--r-12); background: var(--vs-soft); color: var(--vs-fg); font-size: var(--fs-label1); cursor: pointer; }
+.vs-font-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-fontlist { display: flex; flex-direction: column; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-4); border: 1px solid var(--vs-line); border-radius: var(--r-12); }
+.vs-font-opt { min-height: var(--touch); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-10); padding: 0 var(--sp-10);
+  border: 0; border-radius: var(--r-8); background: transparent; color: var(--vs-fg); text-align: left; font: inherit; cursor: pointer; }
+.vs-font-opt.is-on { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand-text); font-weight: var(--fw-bold); }
+.vs-fo-name { display: inline-flex; align-items: center; gap: var(--sp-4); font-size: var(--fs-label2); white-space: nowrap; }
+.vs-fo-sample { font-size: var(--fs-headline); font-weight: var(--fw-regular); white-space: nowrap; }
+
+/* 종이 색 견본 (색은 보기 설정 값 그대로) */
+.vs-themes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-6); padding: var(--sp-4); }
+.vs-sw { min-width: 0; height: var(--sp-40); padding: 0; border: 1px solid var(--vs-line); border-radius: var(--r-12); font: inherit; font-size: var(--fs-caption2); font-weight: var(--fw-bold); cursor: pointer; }
+.vs-auto { padding: var(--sp-2) var(--sp-4); border-radius: var(--r-4); background: var(--vs-bg); color: var(--vs-fg); }
+.vs-sw.is-on { outline: 2px solid var(--brand); outline-offset: 2px; }
+.vs-custom { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-8); padding: var(--sp-8) var(--sp-10); border-radius: var(--r-12); background: var(--vs-soft); }
+.vs-custom label { display: inline-flex; align-items: center; gap: var(--sp-6); font-size: var(--fs-label2); }
+.vs-custom input[type=color] { width: 36px; height: 32px; padding: 0; border: 1px solid var(--vs-line); border-radius: var(--r-8); background: none; }
+.vs-mini { width: 32px; height: 32px; border: 1px solid var(--vs-line); border-radius: var(--r-8); font-size: var(--fs-caption2); font-weight: var(--fw-bold); cursor: pointer; }
+.vs-warn { margin: 0; display: flex; gap: var(--sp-6); font-size: var(--fs-caption1); line-height: var(--lh-caption1); }
+.vs-warn svg { flex-shrink: 0; }
+.vs-note { margin: 0; font-size: var(--fs-caption1); line-height: var(--lh-label2); color: var(--vs-muted); word-break: keep-all; }
+.vs-reset { align-self: flex-start; min-height: var(--sp-40); margin-top: var(--sp-4); padding: 0; border: 0; background: transparent; color: var(--vs-muted); font: inherit; font-size: var(--fs-label2); text-decoration: underline; cursor: pointer; }
+
+.vs-switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; padding: 0; border: 0; border-radius: var(--r-full); background: color-mix(in srgb, var(--vs-fg) 22%, transparent); cursor: pointer; }
+.vs-switch::after { content: ""; position: absolute; inset: calc(-1 * var(--sp-6)) 0; }
+.vs-switch[aria-checked="true"] { background: var(--brand); }
+.vs-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: var(--r-full); background: var(--on-brand); box-shadow: var(--shadow); transition: left .15s; }
+.vs-switch[aria-checked="true"] i { left: 23px; }
+@media (hover: hover) and (pointer: fine) { .vs-font-opt:not(.is-on):hover, .vs-step button:hover, .vs-x:hover { background: var(--vs-soft); } }
