@@ -1,7 +1,7 @@
 import { html, mount, onAction, toast } from '../lib/dom.js';
 import { signOut, updateMyName } from '../lib/auth.js';
 import { errorMessage } from '../lib/supabase.js';
-import { getPrefs, setPrefs } from '../lib/prefs.js';
+import { getPrefs, setPrefs, TAB_NAME_MAX } from '../lib/prefs.js';
 import { FONTS, APP_FONTS, loadFont } from '../lib/fonts.js';
 import { initial } from '../components/layout.js';
 import { canAccess } from '../lib/nav.js';
@@ -91,6 +91,20 @@ export function renderMe(view, app, { onNameChanged }) {
             <span>화면 모드</span>
             ${chips('화면 모드', 'mode', [['light', '밝게'], ['dark', '어둡게'], ['auto', '기기 설정 따르기']], p.mode)}
           </div>
+          <div class="me-field">
+            <span>브라우저 탭 제목</span>
+            ${chips('브라우저 탭 제목', 'tabtitle', [['full', '글 제목 보이기'], ['brand', '이름만 보이기']], p.tabTitle)}
+            <label class="me-form">
+              <span class="sr-only">탭에 보일 이름</span>
+              <input data-input="tabname" maxlength="${TAB_NAME_MAX}" placeholder="서재" value="${p.tabName}" autocomplete="off">
+            </label>
+            <small>이름을 비우면 '서재'로 보여요 · 글을 읽지 않을 때도 이 이름이 보여요</small>
+          </div>
+          <div class="me-field">
+            <span>브라우저 탭 아이콘</span>
+            ${chips('브라우저 탭 아이콘', 'tabicon', [['book', '책 모양'], ['dot', '회색 점'], ['none', '비우기']], p.tabIcon)}
+            <small>PC·휴대폰 브라우저의 탭에만 적용돼요 · 앱에는 탭이 없어요</small>
+          </div>
           <small>읽기 화면의 글꼴·크기·색은 각 읽기 화면의 [보기 설정] 버튼에서 따로 정해요.</small>
         </div>
 
@@ -112,7 +126,14 @@ export function renderMe(view, app, { onNameChanged }) {
     same() { setPrefs({ sameAsBody: !getPrefs().sameAsBody, sameScope: canAccess(app.me, 'column') ? 'column' : 'novel' }); draw(); },
     size(b) { setPrefs({ appSize: b.dataset.v }); draw(); },
     mode(b) { setPrefs({ mode: b.dataset.v }); draw(); },
+    tabtitle(b) { setPrefs({ tabTitle: b.dataset.v }); draw(); },
+    tabicon(b) { setPrefs({ tabIcon: b.dataset.v }); draw(); },
     async logout() { await signOut(); location.hash = '#/login'; location.reload(); },
+  });
+
+  // 탭 이름은 입력하는 대로 바로 적용 (다시 그리면 입력 중인 칸이 풀려서 그리지 않음)
+  view.addEventListener('input', (e) => {
+    if (e.target.matches('[data-input="tabname"]')) setPrefs({ tabName: e.target.value.slice(0, TAB_NAME_MAX) });
   });
 
   view.addEventListener('submit', async (e) => {

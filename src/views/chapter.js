@@ -21,6 +21,7 @@ import { openViewSettings, closeViewSettings, viewSettingsOpen } from '../compon
 import { mi } from '../components/icons.js';
 import { chapterRows, chapterHref } from './novels.js';
 import { readMinutes, kChars } from './column.js';
+import { setReadingTitle } from '../lib/prefs.js';
 
 const wide = () => matchMedia('(min-width: 1024px)').matches;
 const PANEL_KEY = 'ui:nvPanel';
@@ -223,7 +224,7 @@ export function renderChapter(view, nid, key) {
         chapterRest(ch) || no || chapterLabel(ch),
       );
       chrome.setNav(navOf(neighbors.prev), navOf(neighbors.next));
-      document.title = `${chapterTitleLine(ch)} · ${novel.title}`;
+      setReadingTitle(`${chapterTitleLine(ch)} · ${novel.title}`);
       if (panelOpen) setPanel(true);
 
       // 본문부터 바로 (읽던 위치는 기기 기록으로, 서버 기록은 뒤에서)
@@ -364,7 +365,7 @@ export function renderChapter(view, nid, key) {
 
   return () => {
     alive = false;
-    document.title = '서재';
+    setReadingTitle(null);
     cleanups.reverse().forEach((fn) => { try { fn(); } catch {} });
   };
 }

@@ -3,6 +3,7 @@
 //   PC: 왼쪽 목록 + 오른쪽 글
 import { html, mount, onAction, toast } from '../lib/dom.js';
 import { errorMessage } from '../lib/supabase.js';
+import { setReadingTitle } from '../lib/prefs.js';
 import { navigate, goUp } from '../router.js';
 import { loadColumns, cachedColumns, columnById, fetchMd, signImages, fmtDate } from '../lib/columns.js';
 import { loadReading, getReading, saveReading, statusOf, isOtherDevice, ts } from '../lib/progress.js';
@@ -184,7 +185,7 @@ export function renderColumn(view, app, id) {
       computeNeighbors();
       chrome.setTitle(`칼럼 · ${col.category || ''}`, col.title);
       chrome.setNav(navOf(neighbors.prev), navOf(neighbors.next));
-      document.title = `${col.title} · 서재`;
+      setReadingTitle(col.title, true);
       // 본문부터 바로 (읽던 위치는 기기 기록으로, 서버 기록은 뒤에서)
       const before = ts(getReading('column', id)?.updated_at);
       cleanups.push(closeOtherDevice);
@@ -302,7 +303,7 @@ export function renderColumn(view, app, id) {
 
   return () => {
     alive = false;
-    document.title = '서재';
+    setReadingTitle(null);
     cleanups.reverse().forEach((fn) => { try { fn(); } catch {} });
   };
 }

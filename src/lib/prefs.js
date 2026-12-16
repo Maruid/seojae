@@ -4,7 +4,7 @@ import { loadFont, FONTS } from './fonts.js';
 import { getView } from './view.js';
 
 const KEY = 'ui:prefs';
-const DEFAULTS = { mode: 'auto', appFont: 'system', sameAsBody: false, sameScope: 'column', appSize: 'normal' };
+const DEFAULTS = { mode: 'auto', appFont: 'system', sameAsBody: false, sameScope: 'column', appSize: 'normal', tabTitle: 'full', tabName: '', tabIcon: 'book' };
 const SIZES = { small: '14px', normal: '15px', large: '17px' };
 
 export function getPrefs() {
@@ -26,6 +26,30 @@ const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-sch
 // 읽기 화면은 제 색을 따로 넣으므로 그때는 건드리지 않음
 darkMq?.addEventListener('change', () => { if (getPrefs().mode === 'auto' && !document.querySelector('.reader')) applyPrefs(); });
 
+// 브라우저 탭의 제목·아이콘 (이 기기 설정). 읽는 글 제목은 화면이 setReadingTitle 로 알려 줌
+export const TAB_NAME_MAX = 20;
+const svgIcon = (body) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${body}</svg>`)}`;
+const TAB_ICONS = { dot: svgIcon('<circle cx="32" cy="32" r="14" fill="#8A8A8F"/>'), none: svgIcon('') };
+let reading = null;   // { main, withBase }
+let iconHref = null;  // 원래 아이콘 주소
+
+export const baseTitle = (p = getPrefs()) => (p.tabName || '').trim().slice(0, TAB_NAME_MAX) || '서재';
+
+export function setReadingTitle(main, withBase = false) {
+  reading = main ? { main, withBase } : null;
+  applyTabLook();
+}
+
+export function applyTabLook(p = getPrefs()) {
+  const base = baseTitle(p);
+  document.title = !reading || p.tabTitle === 'brand' ? base : reading.withBase ? `${reading.main} · ${base}` : reading.main;
+  const link = document.querySelector('link[rel="icon"]');
+  if (!link) return;
+  if (iconHref === null) iconHref = link.getAttribute('href');
+  link.setAttribute('href', TAB_ICONS[p.tabIcon] || iconHref);
+  link.setAttribute('type', 'image/svg+xml');
+}
+
 export function applyPrefs(p = getPrefs()) {
   const root = document.documentElement;
   // '기기 설정'도 data-theme 을 넣음 (tokens.css 가 이 값만 봄)
@@ -42,6 +66,8 @@ export function applyPrefs(p = getPrefs()) {
   // 새 화면의 기본 글꼴은 Pretendard. 직접 고른 경우만 그 글꼴
   if (p.sameAsBody || p.fontChosen || p.appFont !== 'system') root.style.setProperty('--app-font-user', font.stack);
   else root.style.removeProperty('--app-font-user');
+
+  applyTabLook(p);
 
   const bg = getComputedStyle(root).getPropertyValue('--bg-2').trim();
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg || (dark ? '#0F0F10' : '#F7F7F8')));
