@@ -50,6 +50,14 @@ export function applyTabLook(p = getPrefs()) {
   link.setAttribute('type', 'image/svg+xml');
 }
 
+// 화면을 옮기면 브라우저가 탭에 옛 제목을 보여줄 때가 있어서, 옮길 때마다 한 번 흔들어 다시 정한다
+// (같은 값을 다시 넣으면 무시되므로 눈에 안 보이는 글자를 잠깐 붙였다 뗌)
+export function refreshTabTitle() {
+  applyTabLook();
+  document.title += '\u200b';
+  setTimeout(() => applyTabLook(), 0);
+}
+
 export function applyPrefs(p = getPrefs()) {
   const root = document.documentElement;
   // '기기 설정'도 data-theme 을 넣음 (tokens.css 가 이 값만 봄)

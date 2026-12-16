@@ -1,6 +1,6 @@
 import { supabase, errorMessage, rpc } from './lib/supabase.js';
 import { getSession, loadMe, lateMe, cleanAuthUrl, readAuthError } from './lib/auth.js';
-import { applyPrefs } from './lib/prefs.js';
+import { applyPrefs, refreshTabTitle } from './lib/prefs.js';
 import { startRouter, navigate } from './router.js';
 import { installLinkPolicy } from './lib/backNav.js';
 import { toast } from './lib/dom.js';
@@ -152,6 +152,8 @@ const offlineCtx = () => ({
 
 async function boot() {
   applyPrefs();
+  addEventListener('hashchange', refreshTabTitle);
+  addEventListener('popstate', refreshTabTitle);
   document.documentElement.style.background = '';   // 첫 화면 깜빡임 방지용 임시 배경 → 이제 CSS 가 맡음
   initPwa();
   initApp({ supabase, toast, showBar, onResume: () => syncNative().catch(() => {}) });   // 앱 안에서만 (로그인 복귀 · 볼륨키 · 업데이트)
